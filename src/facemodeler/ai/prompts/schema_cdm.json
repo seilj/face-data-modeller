@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "properties": {
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "description_ko": {"type": "string"},
+          "basisEntities": {"type": "array", "items": {"type": "string"}},
+          "specializes": {"type": "string"},
+          "characteristics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rolename": {"type": "string"},
+                "observable": {"type": "string"},
+                "entity": {"type": "string"},
+                "lower": {"type": "integer"},
+                "upper": {"type": "integer"},
+                "description": {"type": "string"}
+              },
+              "required": ["rolename"]
+            }
+          }
+        },
+        "required": ["name", "description", "characteristics"]
+      }
+    },
+    "associations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "description_ko": {"type": "string"},
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rolename": {"type": "string"},
+                "entity": {"type": "string"},
+                "lower": {"type": "integer"},
+                "upper": {"type": "integer"},
+                "sourceLower": {"type": "integer"},
+                "sourceUpper": {"type": "integer"}
+              },
+              "required": ["rolename", "entity"]
+            }
+          },
+          "characteristics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rolename": {"type": "string"},
+                "observable": {"type": "string"},
+                "entity": {"type": "string"},
+                "lower": {"type": "integer"},
+                "upper": {"type": "integer"},
+                "description": {"type": "string"}
+              },
+              "required": ["rolename"]
+            }
+          }
+        },
+        "required": ["name", "participants"]
+      }
+    },
+    "newObservables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "reason": {"type": "string"}
+        },
+        "required": ["name", "description"]
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "required": ["entities", "associations"]
+}

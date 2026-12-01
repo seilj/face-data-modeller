@@ -1,0 +1,882 @@
+<emof:Package xmi:version="2.0" xmi:id="datamodel" name="datamodel"
+uri="http://www.opengroup.us/datamodel/1.0"
+xmlns:emof="http://schema.omg.org/spec/MOF/2.0/emof.xml"
+xmlns:xmi="http://www.omg.org/XMI">
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.DataModel" name="DataModel"
+superClass="datamodel.Element">
+ <ownedAttribute xmi:id="datamodel.DataModel.cdm" name="cdm" lower="0" upper="*"
+type="datamodel.ConceptualDataModel" isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.DataModel.ldm" name="ldm" lower="0" upper="*"
+type="datamodel.LogicalDataModel" isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.DataModel.pdm" name="pdm" lower="0" upper="*"
+type="datamodel.PlatformDataModel" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.Element" name="Element"
+isAbstract="true">
+ <ownedAttribute xmi:id="datamodel.Element.name" name="name" isOrdered="true"
+default="">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.Element.description" name="description"
+isOrdered="true" default="">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.ConceptualDataModel"
+name="ConceptualDataModel" superClass="datamodel.Element">
+ <ownedAttribute xmi:id="datamodel.ConceptualDataModel.element" name="element"
+lower="0" upper="*" type="datamodel.conceptual.Element" isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.ConceptualDataModel.cdm" name="cdm" lower="0"
+upper="*" type="datamodel.ConceptualDataModel" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.LogicalDataModel"
+name="LogicalDataModel" superClass="datamodel.Element">
+ <ownedAttribute xmi:id="datamodel.LogicalDataModel.element" name="element" lower="0"
+upper="*" type="datamodel.logical.Element" isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.LogicalDataModel.ldm" name="ldm" lower="0"
+upper="*" type="datamodel.LogicalDataModel" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.PlatformDataModel"
+name="PlatformDataModel" superClass="datamodel.Element">
+ <ownedAttribute xmi:id="datamodel.PlatformDataModel.element" name="element" lower="0"
+upper="*" type="datamodel.platform.Element" isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.PlatformDataModel.pdm" name="pdm" lower="0"
+upper="*" type="datamodel.PlatformDataModel" isComposite="true" />
+ </ownedType>
+ <nestedPackage xmi:id="datamodel.conceptual" name="conceptual"
+uri="http://www.opengroup.us/datamodel/conceptual/1.0">
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.Element" name="Element"
+isAbstract="true" superClass="datamodel.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.ComposableElement"
+name="ComposableElement" isAbstract="true" superClass="datamodel.conceptual.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.BasisElement"
+name="BasisElement" isAbstract="true" superClass="datamodel.conceptual.ComposableElement"
+/>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.BasisEntity"
+name="BasisEntity" superClass="datamodel.conceptual.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.Domain" name="Domain"
+superClass="datamodel.conceptual.Element">
+
+ <ownedAttribute xmi:id="datamodel.conceptual.Domain.basisEntity" name="basisEntity"
+lower="0" upper="*" type="datamodel.conceptual.BasisEntity" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.Observable"
+name="Observable" superClass="datamodel.conceptual.BasisElement" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.Characteristic"
+name="Characteristic" isAbstract="true">
+ <ownedAttribute xmi:id="datamodel.conceptual.Characteristic.rolename"
+name="rolename" isOrdered="true" default="">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.conceptual.Characteristic.lowerBound"
+name="lowerBound" isOrdered="true" default="1">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.conceptual.Characteristic.upperBound"
+name="upperBound" isOrdered="true" default="1">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.conceptual.Characteristic.specializes"
+name="specializes" isOrdered="true" lower="0" type="datamodel.conceptual.Characteristic"
+/>
+ <ownedAttribute xmi:id="datamodel.conceptual.Characteristic.description"
+name="description" isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.Entity" name="Entity"
+superClass="datamodel.conceptual.ComposableElement">
+ <ownedAttribute xmi:id="datamodel.conceptual.Entity.composition" name="composition"
+lower="0" upper="*" type="datamodel.conceptual.Composition" isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.conceptual.Entity.specializes" name="specializes"
+lower="0" type="datamodel.conceptual.Entity" />
+ <ownedAttribute xmi:id="datamodel.conceptual.Entity.basisEntity" name="basisEntity"
+lower="0" upper="*" type="datamodel.conceptual.BasisEntity" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.Composition"
+name="Composition" superClass="datamodel.conceptual.Characteristic">
+ <ownedAttribute xmi:id="datamodel.conceptual.Composition.type" name="type"
+isOrdered="true" type="datamodel.conceptual.ComposableElement" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.Association"
+name="Association" superClass="datamodel.conceptual.Entity">
+ <ownedAttribute xmi:id="datamodel.conceptual.Association.participant"
+name="participant" lower="0" upper="*" type="datamodel.conceptual.Participant"
+isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.Participant"
+name="Participant" superClass="datamodel.conceptual.Characteristic">
+ <ownedAttribute xmi:id="datamodel.conceptual.Participant.type" name="type"
+isOrdered="true" type="datamodel.conceptual.Entity" />
+ <ownedAttribute xmi:id="datamodel.conceptual.Participant.sourceLowerBound"
+name="sourceLowerBound" isOrdered="true" default="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.conceptual.Participant.sourceUpperBound"
+name="sourceUpperBound" isOrdered="true" default="-1">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.conceptual.Participant.path" name="path"
+isOrdered="true" lower="0" type="datamodel.conceptual.PathNode" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.PathNode"
+name="PathNode" isAbstract="true">
+
+ <ownedAttribute xmi:id="datamodel.conceptual.PathNode.node" name="node"
+isOrdered="true" lower="0" type="datamodel.conceptual.PathNode" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.ParticipantPathNode"
+name="ParticipantPathNode" superClass="datamodel.conceptual.PathNode">
+ <ownedAttribute
+xmi:id="datamodel.conceptual.ParticipantPathNode.projectedParticipant"
+name="projectedParticipant" isOrdered="true" type="datamodel.conceptual.Participant" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.CharacteristicPathNode"
+name="CharacteristicPathNode" superClass="datamodel.conceptual.PathNode">
+ <ownedAttribute
+xmi:id="datamodel.conceptual.CharacteristicPathNode.projectedCharacteristic"
+name="projectedCharacteristic" isOrdered="true"
+type="datamodel.conceptual.Characteristic" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.View" name="View"
+isAbstract="true" superClass="datamodel.conceptual.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.Query" name="Query"
+superClass="datamodel.conceptual.View">
+ <ownedAttribute xmi:id="datamodel.conceptual.Query.specification"
+name="specification" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.CompositeQuery"
+name="CompositeQuery" superClass="datamodel.conceptual.View">
+ <ownedAttribute xmi:id="datamodel.conceptual.CompositeQuery.composition"
+name="composition" lower="2" upper="*" type="datamodel.conceptual.QueryComposition"
+isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.conceptual.CompositeQuery.isUnion" name="isUnion"
+isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Boolean" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.conceptual.QueryComposition"
+name="QueryComposition">
+ <ownedAttribute xmi:id="datamodel.conceptual.QueryComposition.rolename"
+name="rolename" isOrdered="true" default="">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.conceptual.QueryComposition.type" name="type"
+isOrdered="true" type="datamodel.conceptual.View" />
+ </ownedType>
+ </nestedPackage>
+ <nestedPackage xmi:id="datamodel.logical" name="logical"
+uri="http://www.opengroup.us/datamodel/logical/1.0">
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Element" name="Element"
+isAbstract="true" superClass="datamodel.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.ConvertibleElement"
+name="ConvertibleElement" isAbstract="true" superClass="datamodel.logical.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Unit" name="Unit"
+superClass="datamodel.logical.ConvertibleElement" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Conversion"
+name="Conversion" superClass="datamodel.logical.Element">
+ <ownedAttribute xmi:id="datamodel.logical.Conversion.destination"
+name="destination" isOrdered="true" type="datamodel.logical.ConvertibleElement" />
+ <ownedAttribute xmi:id="datamodel.logical.Conversion.source" name="source"
+isOrdered="true" type="datamodel.logical.ConvertibleElement" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.AffineConversion"
+name="AffineConversion" superClass="datamodel.logical.Conversion">
+ <ownedAttribute xmi:id="datamodel.logical.AffineConversion.conversionFactor"
+name="conversionFactor" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://www.eclipse.org/emf/2002/Ecore.emof#ecore.EFloat" />
+ </ownedAttribute>
+
+ <ownedAttribute xmi:id="datamodel.logical.AffineConversion.offset" name="offset"
+isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://www.eclipse.org/emf/2002/Ecore.emof#ecore.EFloat" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.ValueType"
+name="ValueType" isAbstract="true" superClass="datamodel.logical.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.String" name="String"
+superClass="datamodel.logical.ValueType" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Character"
+name="Character" superClass="datamodel.logical.ValueType" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Boolean" name="Boolean"
+superClass="datamodel.logical.ValueType" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Numeric" name="Numeric"
+isAbstract="true" superClass="datamodel.logical.ValueType" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Integer" name="Integer"
+superClass="datamodel.logical.Numeric" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Natural" name="Natural"
+superClass="datamodel.logical.Numeric" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Real" name="Real"
+superClass="datamodel.logical.Numeric" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.NonNegativeReal"
+name="NonNegativeReal" superClass="datamodel.logical.Numeric" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Enumerated"
+name="Enumerated" superClass="datamodel.logical.ValueType">
+ <ownedAttribute xmi:id="datamodel.logical.Enumerated.label" name="label"
+isOrdered="true" upper="*" type="datamodel.logical.EnumerationLabel" isComposite="true"
+/>
+ <ownedAttribute xmi:id="datamodel.logical.Enumerated.standardReference"
+name="standardReference" isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.EnumerationLabel"
+name="EnumerationLabel" superClass="datamodel.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.CoordinateSystem"
+name="CoordinateSystem" superClass="datamodel.logical.Element">
+ <ownedAttribute xmi:id="datamodel.logical.CoordinateSystem.axis" name="axis"
+upper="*" type="datamodel.logical.CoordinateSystemAxis" />
+ <ownedAttribute
+xmi:id="datamodel.logical.CoordinateSystem.axisRelationshipDescription"
+name="axisRelationshipDescription" isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.CoordinateSystem.angleEquation"
+name="angleEquation" isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.CoordinateSystem.distanceEquation"
+name="distanceEquation" isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.CoordinateSystemAxis"
+name="CoordinateSystemAxis" superClass="datamodel.logical.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.AbstractMeasurementSystem"
+name="AbstractMeasurementSystem" isAbstract="true" superClass="datamodel.logical.Element"
+/>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.StandardMeasurementSystem"
+name="StandardMeasurementSystem"
+superClass="datamodel.logical.AbstractMeasurementSystem">
+ <ownedAttribute
+xmi:id="datamodel.logical.StandardMeasurementSystem.referenceStandard"
+name="referenceStandard" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Landmark" name="Landmark"
+superClass="datamodel.logical.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.MeasurementSystem"
+name="MeasurementSystem" superClass="datamodel.logical.AbstractMeasurementSystem">
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementSystem.measurementSystemAxis"
+name="measurementSystemAxis" upper="*" type="datamodel.logical.MeasurementSystemAxis" />
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementSystem.coordinateSystem"
+name="coordinateSystem" type="datamodel.logical.CoordinateSystem" />
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementSystem.referencePoint"
+name="referencePoint" lower="0" upper="*" type="datamodel.logical.ReferencePoint"
+isComposite="true" />
+ <ownedAttribute
+xmi:id="datamodel.logical.MeasurementSystem.externalStandardReference"
+name="externalStandardReference" isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementSystem.orientation"
+name="orientation" isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementSystem.constraint"
+name="constraint" isOrdered="true" lower="0" upper="*"
+type="datamodel.logical.MeasurementConstraint" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.MeasurementSystemAxis"
+name="MeasurementSystemAxis" superClass="datamodel.logical.Element">
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementSystemAxis.axis" name="axis"
+type="datamodel.logical.CoordinateSystemAxis" />
+ <ownedAttribute
+xmi:id="datamodel.logical.MeasurementSystemAxis.defaultValueTypeUnit"
+name="defaultValueTypeUnit" upper="*" type="datamodel.logical.ValueTypeUnit" />
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementSystemAxis.constraint"
+name="constraint" isOrdered="true" lower="0" upper="*"
+type="datamodel.logical.MeasurementConstraint" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.ReferencePoint"
+name="ReferencePoint" superClass="datamodel.Element">
+ <ownedAttribute xmi:id="datamodel.logical.ReferencePoint.referencePointPart"
+name="referencePointPart" upper="*" type="datamodel.logical.ReferencePointPart"
+isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.logical.ReferencePoint.landmark" name="landmark"
+isOrdered="true" type="datamodel.logical.Landmark" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.ReferencePointPart"
+name="ReferencePointPart">
+ <ownedAttribute xmi:id="datamodel.logical.ReferencePointPart.axis" name="axis"
+isOrdered="true" lower="0" type="datamodel.logical.MeasurementSystemAxis" />
+ <ownedAttribute xmi:id="datamodel.logical.ReferencePointPart.value" name="value"
+isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.ReferencePointPart.valueTypeUnit"
+name="valueTypeUnit" isOrdered="true" lower="0" type="datamodel.logical.ValueTypeUnit" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.ValueTypeUnit"
+name="ValueTypeUnit" superClass="datamodel.logical.Element 
+datamodel.logical.AbstractMeasurement">
+ <ownedAttribute xmi:id="datamodel.logical.ValueTypeUnit.unit" name="unit"
+isOrdered="true" type="datamodel.logical.Unit" />
+ <ownedAttribute xmi:id="datamodel.logical.ValueTypeUnit.valueType" name="valueType"
+isOrdered="true" type="datamodel.logical.ValueType" />
+ <ownedAttribute xmi:id="datamodel.logical.ValueTypeUnit.constraint"
+name="constraint" isOrdered="true" lower="0" type="datamodel.logical.Constraint"
+isComposite="true" />
+ </ownedType>
+
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Constraint"
+name="Constraint" superClass="datamodel.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.IntegerConstraint"
+name="IntegerConstraint" isAbstract="true" superClass="datamodel.logical.Constraint" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.IntegerRangeConstraint"
+name="IntegerRangeConstraint" superClass="datamodel.logical.IntegerConstraint">
+ <ownedAttribute xmi:id="datamodel.logical.IntegerRangeConstraint.lowerBound"
+name="lowerBound" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.IntegerRangeConstraint.upperBound"
+name="upperBound" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.RealConstraint"
+name="RealConstraint" isAbstract="true" superClass="datamodel.logical.Constraint" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.RealRangeConstraint"
+name="RealRangeConstraint" superClass="datamodel.logical.RealConstraint">
+ <ownedAttribute xmi:id="datamodel.logical.RealRangeConstraint.lowerBound"
+name="lowerBound" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://www.eclipse.org/emf/2002/Ecore.emof#ecore.EFloat" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.RealRangeConstraint.upperBound"
+name="upperBound" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://www.eclipse.org/emf/2002/Ecore.emof#ecore.EFloat" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.RealRangeConstraint.lowerBoundInclusive"
+name="lowerBoundInclusive" isOrdered="true" default="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Boolean" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.RealRangeConstraint.upperBoundInclusive"
+name="upperBoundInclusive" isOrdered="true" default="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Boolean" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.StringConstraint"
+name="StringConstraint" isAbstract="true" superClass="datamodel.logical.Constraint" />
+ <ownedType xmi:type="emof:Class"
+xmi:id="datamodel.logical.RegularExpressionConstraint" name="RegularExpressionConstraint"
+superClass="datamodel.logical.StringConstraint">
+ <ownedAttribute xmi:id="datamodel.logical.RegularExpressionConstraint.expression"
+name="expression" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class"
+xmi:id="datamodel.logical.FixedLengthStringConstraint" name="FixedLengthStringConstraint"
+superClass="datamodel.logical.StringConstraint">
+ <ownedAttribute xmi:id="datamodel.logical.FixedLengthStringConstraint.length"
+name="length" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.EnumerationConstraint"
+name="EnumerationConstraint" superClass="datamodel.logical.Constraint">
+ <ownedAttribute xmi:id="datamodel.logical.EnumerationConstraint.allowedValue"
+name="allowedValue" upper="*" type="datamodel.logical.EnumerationLabel" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.MeasurementConstraint"
+name="MeasurementConstraint">
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementConstraint.constraintText"
+name="constraintText" isOrdered="true">
+
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class"
+xmi:id="datamodel.logical.MeasurementSystemConversion" name="MeasurementSystemConversion"
+superClass="datamodel.logical.Element">
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementSystemConversion.source"
+name="source" type="datamodel.logical.MeasurementSystem" />
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementSystemConversion.target"
+name="target" type="datamodel.logical.MeasurementSystem" />
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementSystemConversion.equation"
+name="equation" isOrdered="true" upper="*">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute
+xmi:id="datamodel.logical.MeasurementSystemConversion.conversionLossDescription"
+name="conversionLossDescription" isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.AbstractMeasurement"
+name="AbstractMeasurement" isAbstract="true" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Measurement"
+name="Measurement" superClass="datamodel.logical.ComposableElement 
+datamodel.logical.AbstractMeasurement">
+ <ownedAttribute xmi:id="datamodel.logical.Measurement.constraint" name="constraint"
+isOrdered="true" lower="0" upper="*" type="datamodel.logical.MeasurementConstraint"
+isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.logical.Measurement.measurementAxis"
+name="measurementAxis" lower="0" upper="*" type="datamodel.logical.MeasurementAxis" />
+ <ownedAttribute xmi:id="datamodel.logical.Measurement.measurementSystem"
+name="measurementSystem" isOrdered="true"
+type="datamodel.logical.AbstractMeasurementSystem" />
+ <ownedAttribute xmi:id="datamodel.logical.Measurement.realizes" name="realizes"
+isOrdered="true" type="datamodel.conceptual.Observable" />
+ <ownedAttribute xmi:id="datamodel.logical.Measurement.attribute" name="attribute"
+lower="0" upper="*" type="datamodel.logical.MeasurementAttribute" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.MeasurementAxis"
+name="MeasurementAxis" superClass="datamodel.logical.Element 
+datamodel.logical.AbstractMeasurement">
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementAxis.valueTypeUnit"
+name="valueTypeUnit" lower="0" upper="*" type="datamodel.logical.ValueTypeUnit" />
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementAxis.measurementSystemAxis"
+name="measurementSystemAxis" isOrdered="true"
+type="datamodel.logical.MeasurementSystemAxis" />
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementAxis.constraint"
+name="constraint" isOrdered="true" lower="0" upper="*"
+type="datamodel.logical.MeasurementConstraint" isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementAxis.realizes" name="realizes"
+isOrdered="true" lower="0" type="datamodel.conceptual.Observable" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.MeasurementAttribute"
+name="MeasurementAttribute">
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementAttribute.type" name="type"
+isOrdered="true" type="datamodel.logical.Measurement" />
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementAttribute.rolename"
+name="rolename" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.MeasurementConversion"
+name="MeasurementConversion" superClass="datamodel.logical.Element">
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementConversion.equation"
+name="equation" isOrdered="true" upper="*">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+
+ </ownedAttribute>
+ <ownedAttribute
+xmi:id="datamodel.logical.MeasurementConversion.conversionLossDescription"
+name="conversionLossDescription" isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementConversion.source"
+name="source" isOrdered="true" type="datamodel.logical.Measurement" />
+ <ownedAttribute xmi:id="datamodel.logical.MeasurementConversion.target"
+name="target" isOrdered="true" type="datamodel.logical.Measurement" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.ComposableElement"
+name="ComposableElement" isAbstract="true" superClass="datamodel.logical.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Characteristic"
+name="Characteristic" isAbstract="true">
+ <ownedAttribute xmi:id="datamodel.logical.Characteristic.rolename" name="rolename"
+isOrdered="true" default="">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.Characteristic.lowerBound"
+name="lowerBound" isOrdered="true" default="1">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.Characteristic.upperBound"
+name="upperBound" isOrdered="true" default="1">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.Characteristic.specializes"
+name="specializes" isOrdered="true" lower="0" type="datamodel.logical.Characteristic" />
+ <ownedAttribute xmi:id="datamodel.logical.Characteristic.description"
+name="description" isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Entity" name="Entity"
+superClass="datamodel.logical.ComposableElement">
+ <ownedAttribute xmi:id="datamodel.logical.Entity.composition" name="composition"
+lower="0" upper="*" type="datamodel.logical.Composition" isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.logical.Entity.realizes" name="realizes"
+isOrdered="true" type="datamodel.conceptual.Entity" />
+ <ownedAttribute xmi:id="datamodel.logical.Entity.specializes" name="specializes"
+lower="0" type="datamodel.logical.Entity" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Composition"
+name="Composition" superClass="datamodel.logical.Characteristic">
+ <ownedAttribute xmi:id="datamodel.logical.Composition.type" name="type"
+isOrdered="true" type="datamodel.logical.ComposableElement" />
+ <ownedAttribute xmi:id="datamodel.logical.Composition.realizes" name="realizes"
+isOrdered="true" type="datamodel.conceptual.Composition" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Association"
+name="Association" superClass="datamodel.logical.Entity">
+ <ownedAttribute xmi:id="datamodel.logical.Association.participant"
+name="participant" lower="0" upper="*" type="datamodel.logical.Participant"
+isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Participant"
+name="Participant" superClass="datamodel.logical.Characteristic">
+ <ownedAttribute xmi:id="datamodel.logical.Participant.type" name="type"
+isOrdered="true" type="datamodel.logical.Entity" />
+ <ownedAttribute xmi:id="datamodel.logical.Participant.realizes" name="realizes"
+isOrdered="true" type="datamodel.conceptual.Participant" />
+ <ownedAttribute xmi:id="datamodel.logical.Participant.sourceLowerBound"
+name="sourceLowerBound" isOrdered="true" default="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.Participant.sourceUpperBound"
+name="sourceUpperBound" isOrdered="true" default="-1">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.Participant.path" name="path"
+isOrdered="true" lower="0" type="datamodel.logical.PathNode" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.PathNode" name="PathNode"
+isAbstract="true">
+ <ownedAttribute xmi:id="datamodel.logical.PathNode.node" name="node"
+isOrdered="true" lower="0" type="datamodel.logical.PathNode" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.ParticipantPathNode"
+name="ParticipantPathNode" superClass="datamodel.logical.PathNode">
+ <ownedAttribute xmi:id="datamodel.logical.ParticipantPathNode.projectedParticipant"
+name="projectedParticipant" isOrdered="true" type="datamodel.logical.Participant" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.CharacteristicPathNode"
+name="CharacteristicPathNode" superClass="datamodel.logical.PathNode">
+ <ownedAttribute
+xmi:id="datamodel.logical.CharacteristicPathNode.projectedCharacteristic"
+name="projectedCharacteristic" isOrdered="true" type="datamodel.logical.Characteristic"
+/>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.View" name="View"
+isAbstract="true" superClass="datamodel.logical.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.Query" name="Query"
+superClass="datamodel.logical.View">
+ <ownedAttribute xmi:id="datamodel.logical.Query.realizes" name="realizes"
+isOrdered="true" lower="0" type="datamodel.conceptual.Query" />
+ <ownedAttribute xmi:id="datamodel.logical.Query.specification" name="specification"
+isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.CompositeQuery"
+name="CompositeQuery" superClass="datamodel.logical.View">
+ <ownedAttribute xmi:id="datamodel.logical.CompositeQuery.composition"
+name="composition" lower="2" upper="*" type="datamodel.logical.QueryComposition"
+isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.logical.CompositeQuery.realizes" name="realizes"
+isOrdered="true" lower="0" type="datamodel.conceptual.CompositeQuery" />
+ <ownedAttribute xmi:id="datamodel.logical.CompositeQuery.isUnion" name="isUnion"
+isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Boolean" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.logical.QueryComposition"
+name="QueryComposition">
+ <ownedAttribute xmi:id="datamodel.logical.QueryComposition.realizes"
+name="realizes" isOrdered="true" lower="0" type="datamodel.conceptual.QueryComposition"
+/>
+ <ownedAttribute xmi:id="datamodel.logical.QueryComposition.rolename"
+name="rolename" isOrdered="true" default="">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.logical.QueryComposition.type" name="type"
+isOrdered="true" type="datamodel.logical.View" />
+ </ownedType>
+ </nestedPackage>
+ <nestedPackage xmi:id="datamodel.platform" name="platform"
+uri="http://www.opengroup.us/datamodel/platform/1.0">
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Element" name="Element"
+isAbstract="true" superClass="datamodel.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.ComposableElement"
+name="ComposableElement" isAbstract="true" superClass="datamodel.platform.Element" />
+
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.PlatformDataType"
+name="PlatformDataType" isAbstract="true"
+superClass="datamodel.platform.ComposableElement">
+ <ownedAttribute xmi:id="datamodel.platform.PlatformDataType.realizes"
+name="realizes" isOrdered="true" type="datamodel.logical.AbstractMeasurement" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Primitive"
+name="Primitive" isAbstract="true" superClass="datamodel.platform.PlatformDataType" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Boolean" name="Boolean"
+superClass="datamodel.platform.Primitive" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Octet" name="Octet"
+superClass="datamodel.platform.Primitive" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.CharType" name="CharType"
+isAbstract="true" superClass="datamodel.platform.Primitive" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Char" name="Char"
+superClass="datamodel.platform.CharType" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.StringType"
+name="StringType" isAbstract="true" superClass="datamodel.platform.Primitive" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.String" name="String"
+superClass="datamodel.platform.StringType" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.BoundedString"
+name="BoundedString" superClass="datamodel.platform.StringType">
+ <ownedAttribute xmi:id="datamodel.platform.BoundedString.maxLength"
+name="maxLength" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.CharArray"
+name="CharArray" superClass="datamodel.platform.StringType">
+ <ownedAttribute xmi:id="datamodel.platform.CharArray.length" name="length"
+isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Enumeration"
+name="Enumeration" superClass="datamodel.platform.Primitive" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Number" name="Number"
+isAbstract="true" superClass="datamodel.platform.Primitive" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Integer" name="Integer"
+isAbstract="true" superClass="datamodel.platform.Number" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Short" name="Short"
+superClass="datamodel.platform.Integer" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Long" name="Long"
+superClass="datamodel.platform.Integer" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.LongLong" name="LongLong"
+superClass="datamodel.platform.Integer" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Real" name="Real"
+isAbstract="true" superClass="datamodel.platform.Number" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Double" name="Double"
+superClass="datamodel.platform.Real" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.LongDouble"
+name="LongDouble" superClass="datamodel.platform.Real" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Float" name="Float"
+superClass="datamodel.platform.Real" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Fixed" name="Fixed"
+superClass="datamodel.platform.Real">
+ <ownedAttribute xmi:id="datamodel.platform.Fixed.digits" name="digits"
+isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.platform.Fixed.scale" name="scale"
+isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.UnsignedInteger"
+name="UnsignedInteger" isAbstract="true" superClass="datamodel.platform.Integer" />
+
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.UShort" name="UShort"
+superClass="datamodel.platform.UnsignedInteger" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.ULong" name="ULong"
+superClass="datamodel.platform.UnsignedInteger" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.ULongLong"
+name="ULongLong" superClass="datamodel.platform.UnsignedInteger" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Sequence" name="Sequence"
+superClass="datamodel.platform.Primitive">
+ <ownedAttribute xmi:id="datamodel.platform.Sequence.maxSize" name="maxSize"
+isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Array" name="Array"
+superClass="datamodel.platform.Primitive">
+ <ownedAttribute xmi:id="datamodel.platform.Array.size" name="size" isOrdered="true"
+lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Struct" name="Struct"
+superClass="datamodel.platform.PlatformDataType">
+ <ownedAttribute xmi:id="datamodel.platform.Struct.member" name="member"
+isOrdered="true" lower="2" upper="*" type="datamodel.platform.StructMember"
+isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.StructMember"
+name="StructMember">
+ <ownedAttribute xmi:id="datamodel.platform.StructMember.type" name="type"
+isOrdered="true" type="datamodel.platform.PlatformDataType" />
+ <ownedAttribute xmi:id="datamodel.platform.StructMember.rolename" name="rolename"
+isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.platform.StructMember.precision" name="precision"
+isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://www.eclipse.org/emf/2002/Ecore.emof#ecore.EFloat" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.platform.StructMember.realizes" name="realizes"
+isOrdered="true" lower="0" type="datamodel.logical.MeasurementAttribute" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Characteristic"
+name="Characteristic" isAbstract="true">
+ <ownedAttribute xmi:id="datamodel.platform.Characteristic.rolename" name="rolename"
+isOrdered="true" default="">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.platform.Characteristic.upperBound"
+name="upperBound" isOrdered="true" default="1">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.platform.Characteristic.lowerBound"
+name="lowerBound" isOrdered="true" default="1">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.platform.Characteristic.specializes"
+name="specializes" isOrdered="true" lower="0" type="datamodel.platform.Characteristic" />
+ <ownedAttribute xmi:id="datamodel.platform.Characteristic.description"
+name="description" isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Entity" name="Entity"
+superClass="datamodel.platform.ComposableElement">
+ <ownedAttribute xmi:id="datamodel.platform.Entity.composition" name="composition"
+isOrdered="true" lower="0" upper="*" type="datamodel.platform.Composition"
+isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.platform.Entity.realizes" name="realizes"
+isOrdered="true" type="datamodel.logical.Entity" />
+ <ownedAttribute xmi:id="datamodel.platform.Entity.specializes" name="specializes"
+isOrdered="true" lower="0" type="datamodel.platform.Entity" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Composition"
+name="Composition" superClass="datamodel.platform.Characteristic">
+ <ownedAttribute xmi:id="datamodel.platform.Composition.type" name="type"
+isOrdered="true" type="datamodel.platform.ComposableElement" />
+ <ownedAttribute xmi:id="datamodel.platform.Composition.realizes" name="realizes"
+isOrdered="true" type="datamodel.logical.Composition" />
+ <ownedAttribute xmi:id="datamodel.platform.Composition.precision" name="precision"
+isOrdered="true" lower="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://www.eclipse.org/emf/2002/Ecore.emof#ecore.EFloat" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Association"
+name="Association" superClass="datamodel.platform.Entity">
+ <ownedAttribute xmi:id="datamodel.platform.Association.participant"
+name="participant" isOrdered="true" lower="0" upper="*"
+type="datamodel.platform.Participant" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Participant"
+name="Participant" superClass="datamodel.platform.Characteristic">
+ <ownedAttribute xmi:id="datamodel.platform.Participant.type" name="type"
+isOrdered="true" type="datamodel.platform.Entity" />
+ <ownedAttribute xmi:id="datamodel.platform.Participant.realizes" name="realizes"
+isOrdered="true" type="datamodel.logical.Participant" />
+ <ownedAttribute xmi:id="datamodel.platform.Participant.sourceLowerBound"
+name="sourceLowerBound" isOrdered="true" default="0">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.platform.Participant.sourceUpperBound"
+name="sourceUpperBound" isOrdered="true" default="-1">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Integer" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.platform.Participant.path" name="path"
+isOrdered="true" lower="0" type="datamodel.platform.PathNode" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.PathNode" name="PathNode"
+isAbstract="true">
+ <ownedAttribute xmi:id="datamodel.platform.PathNode.node" name="node"
+isOrdered="true" lower="0" type="datamodel.platform.PathNode" isComposite="true" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.ParticipantPathNode"
+name="ParticipantPathNode" superClass="datamodel.platform.PathNode">
+ <ownedAttribute
+xmi:id="datamodel.platform.ParticipantPathNode.projectedParticipant"
+name="projectedParticipant" isOrdered="true" type="datamodel.platform.Participant" />
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.CharacteristicPathNode"
+name="CharacteristicPathNode" superClass="datamodel.platform.PathNode">
+ <ownedAttribute
+xmi:id="datamodel.platform.CharacteristicPathNode.projectedCharacteristic"
+name="projectedCharacteristic" isOrdered="true" type="datamodel.platform.Characteristic"
+/>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.View" name="View"
+isAbstract="true" superClass="datamodel.platform.Element" />
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.Query" name="Query"
+superClass="datamodel.platform.View">
+ <ownedAttribute xmi:id="datamodel.platform.Query.realizes" name="realizes"
+isOrdered="true" lower="0" type="datamodel.logical.Query" />
+
+ <ownedAttribute xmi:id="datamodel.platform.Query.specification"
+name="specification" isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.CompositeQuery"
+name="CompositeQuery" superClass="datamodel.platform.View">
+ <ownedAttribute xmi:id="datamodel.platform.CompositeQuery.composition"
+name="composition" isOrdered="true" lower="2" upper="*"
+type="datamodel.platform.QueryComposition" isComposite="true" />
+ <ownedAttribute xmi:id="datamodel.platform.CompositeQuery.realizes" name="realizes"
+isOrdered="true" lower="0" type="datamodel.logical.CompositeQuery" />
+ <ownedAttribute xmi:id="datamodel.platform.CompositeQuery.isUnion" name="isUnion"
+isOrdered="true">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#Boolean" />
+ </ownedAttribute>
+ </ownedType>
+ <ownedType xmi:type="emof:Class" xmi:id="datamodel.platform.QueryComposition"
+name="QueryComposition">
+ <ownedAttribute xmi:id="datamodel.platform.QueryComposition.rolename"
+name="rolename" isOrdered="true" default="">
+ <type xmi:type="emof:PrimitiveType"
+href="http://schema.omg.org/spec/MOF/2.0/emof.xml#String" />
+ </ownedAttribute>
+ <ownedAttribute xmi:id="datamodel.platform.QueryComposition.realizes"
+name="realizes" isOrdered="true" lower="0" type="datamodel.logical.QueryComposition" />
+ <ownedAttribute xmi:id="datamodel.platform.QueryComposition.type" name="type"
+isOrdered="true" type="datamodel.platform.View" />
+ </ownedType>
+ </nestedPackage>
+</emof:Package>

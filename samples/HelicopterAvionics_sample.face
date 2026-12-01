@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<face:ArchitectureModel xmlns:face="http://www.opengroup.us/face/3.1" xmlns:xmi="http://www.omg.org/XMI" xmlns:conceptual="http://www.opengroup.us/datamodel/conceptual/1.0" xmlns:datamodel="http://www.opengroup.us/datamodel/1.0" xmlns:logical="http://www.opengroup.us/datamodel/logical/1.0" xmlns:platform="http://www.opengroup.us/datamodel/platform/1.0" xmi:version="2.0" xmi:id="8da09fe8-eb28-4e6d-8bb8-d31323a2d289" name="HelicopterAvionics" description="Sample FACE DSDM: air vehicle and engines">
+  <dm xmi:type="datamodel:DataModel" xmi:id="d014e2ed-1bd1-4b59-b570-6af8c5d5ee3e" name="HelicopterAvionics" description="Sample FACE DSDM: air vehicle and engines">
+    <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="44995379-d9f5-4e32-a0e0-dd296c8e03da" name="HelicopterAvionics_Conceptual" description="">
+      <element xmi:type="conceptual:Entity" xmi:id="5f901d92-14ca-4278-9d98-fc5fc738dd13" name="AirVehicle" description="A uniquely identifiable vehicle capable of atmospheric flight." basisEntity="SDM_7523381A_1310_4F1E_87DE_AD849788FED2">
+        <composition xmi:type="conceptual:Composition" xmi:id="7ede9f57-598a-4bcf-aeb7-9cf6dbe5d0f6" lowerBound="1" upperBound="1" rolename="identifier" type="EAID_B14C698C_13F8_434c_9D67_54CF514CA74E" />
+        <composition xmi:type="conceptual:Composition" xmi:id="2cf32c3a-53d0-4b77-9bf7-6781a4f6bfd7" lowerBound="1" upperBound="1" rolename="position" type="EAID_7CA3D9F9_0614_4f82_A971_D2367427403F" />
+        <composition xmi:type="conceptual:Composition" xmi:id="b93d6f1e-36f3-4156-867f-e065dbd9ce5a" lowerBound="1" upperBound="1" rolename="speed" type="EAID_06B460A8_5CEC_4e63_9607_4413DB527E37" />
+        <composition xmi:type="conceptual:Composition" xmi:id="e8a1c751-8dba-4b66-96b2-c551b9f557a0" lowerBound="1" upperBound="1" rolename="attitude" type="EAID_AB3FAE18_6F92_4a74_812F_77AF2DCD6F6F" />
+        <composition xmi:type="conceptual:Composition" xmi:id="80a59d4f-7952-4485-840c-5b23dba749dd" lowerBound="0" upperBound="1" rolename="grossWeight" type="EAID_5D0D98B4_F3C5_4131_ACA9_A6CBCDEE8F6B" />
+      </element>
+      <element xmi:type="conceptual:Entity" xmi:id="fae7750c-de6e-4afb-b6d6-ba39010230aa" name="Engine" description="A machine that converts fuel into shaft power.">
+        <composition xmi:type="conceptual:Composition" xmi:id="93306337-f099-4cad-8aad-0b4aee628955" lowerBound="1" upperBound="1" rolename="identifier" type="EAID_B14C698C_13F8_434c_9D67_54CF514CA74E" />
+        <composition xmi:type="conceptual:Composition" xmi:id="80499509-8c90-48e3-ac87-3a982e788874" lowerBound="1" upperBound="1" rolename="torque" type="EAID_69A1D868_1DE4_4fce_9C0B_7A47AB1FC46B" />
+        <composition xmi:type="conceptual:Composition" xmi:id="e559c4a6-bd53-48d5-bfdd-742b5c41b38f" lowerBound="1" upperBound="1" rolename="rotationRate" type="EAID_21309243_2D0E_4536_8135_69F86BE3D515" />
+        <composition xmi:type="conceptual:Composition" xmi:id="80c4222b-f2ff-4b6d-ae26-2ce66fcfdf87" lowerBound="1" upperBound="1" rolename="temperature" type="EAID_2912B4B3_E784_4796_A911_6CE50C6872FB" />
+      </element>
+      <element xmi:type="conceptual:Association" xmi:id="cdfa93f9-3eea-4314-84ca-782da53a4b72" name="EngineInstallation" description="The engines installed on an air vehicle.">
+        <composition xmi:type="conceptual:Composition" xmi:id="f1e5ed67-066c-4166-8f0a-d1a4a672a04c" lowerBound="1" upperBound="1" rolename="identifier" type="EAID_B14C698C_13F8_434c_9D67_54CF514CA74E" />
+        <participant xmi:type="conceptual:Participant" xmi:id="33e5974a-8bbc-4901-b2a6-70761dc169d9" lowerBound="1" upperBound="1" sourceLowerBound="1" sourceUpperBound="2" rolename="vehicle" type="5f901d92-14ca-4278-9d98-fc5fc738dd13" />
+        <participant xmi:type="conceptual:Participant" xmi:id="c4e41b0a-e20e-4b37-9aab-3382a469354d" lowerBound="1" upperBound="1" sourceLowerBound="0" sourceUpperBound="1" rolename="engine" type="fae7750c-de6e-4afb-b6d6-ba39010230aa" />
+      </element>
+      <element xmi:type="conceptual:Query" xmi:id="047b07f1-3712-4b5b-8e6f-571b3613aca7" name="VehicleEngineState" description="Air vehicle with its installed engines." specification="SELECT AirVehicle.*, Engine.* FROM AirVehicle JOIN EngineInstallation ON EngineInstallation.vehicle = AirVehicle JOIN Engine ON EngineInstallation.engine = Engine" />
+    </cdm>
+    <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="d67d3409-c20c-41fe-ad68-78df74273e32" name="HelicopterAvionics_Logical" description="">
+      <element xmi:type="logical:Entity" xmi:id="a0bae48f-b866-40ae-bdad-86a73fb161c0" name="AirVehicle" description="A uniquely identifiable vehicle capable of atmospheric flight." realizes="5f901d92-14ca-4278-9d98-fc5fc738dd13">
+        <composition xmi:type="logical:Composition" xmi:id="2c1183dd-58ef-49c6-9552-70ea51bfea1e" lowerBound="1" upperBound="1" rolename="identifier" type="EAID_29A7DF39_BC02_4cf3_8899_D586B7220C67" realizes="7ede9f57-598a-4bcf-aeb7-9cf6dbe5d0f6" />
+        <composition xmi:type="logical:Composition" xmi:id="b21ae0ce-deba-403e-a658-a72e1a626e3e" lowerBound="1" upperBound="1" rolename="position" type="_HIqhDQExEeSj3_IywtjKpA" realizes="2cf32c3a-53d0-4b77-9bf7-6781a4f6bfd7" />
+        <composition xmi:type="logical:Composition" xmi:id="4afc5662-5a15-411b-9bc2-77985e8bf91f" lowerBound="1" upperBound="1" rolename="speed" type="EAID_8C5A362E_D672_4335_B72E_C2CC6252F884" realizes="b93d6f1e-36f3-4156-867f-e065dbd9ce5a" />
+        <composition xmi:type="logical:Composition" xmi:id="42fbbad0-4448-4915-bc89-7774bfd85160" lowerBound="1" upperBound="1" rolename="attitude" type="EAID_71E81CF0_EAF6_44d4_BD02_86707A5FC113" realizes="e8a1c751-8dba-4b66-96b2-c551b9f557a0" />
+        <composition xmi:type="logical:Composition" xmi:id="886fb7f1-554d-4177-b9bf-818f092b2394" lowerBound="0" upperBound="1" rolename="grossWeight" type="EAID_AB8973A2_514B_4406_85DE_695868C93C82" realizes="80a59d4f-7952-4485-840c-5b23dba749dd" />
+        <composition xmi:type="logical:Composition" xmi:id="5204ba71-e3e9-4b61-847b-9b249833fac2" lowerBound="1" upperBound="1" rolename="speedMach" type="EAID_19404409_94A6_498e_B419_BD492CAE745F" realizes="b93d6f1e-36f3-4156-867f-e065dbd9ce5a" />
+      </element>
+      <element xmi:type="logical:Entity" xmi:id="f2c794e4-4e96-436a-b10f-9ecfb03609db" name="Engine" description="A machine that converts fuel into shaft power." realizes="fae7750c-de6e-4afb-b6d6-ba39010230aa">
+        <composition xmi:type="logical:Composition" xmi:id="cbc24c2d-1450-443e-8c4f-ef937515cc4f" lowerBound="1" upperBound="1" rolename="identifier" type="EAID_29A7DF39_BC02_4cf3_8899_D586B7220C67" realizes="93306337-f099-4cad-8aad-0b4aee628955" />
+        <composition xmi:type="logical:Composition" xmi:id="559bd0d1-9234-48f6-8b71-be86e12446ca" lowerBound="1" upperBound="1" rolename="torque" type="EAID_0306815A_D122_4fa8_9C28_68ECDF99374F" realizes="80499509-8c90-48e3-ac87-3a982e788874" />
+        <composition xmi:type="logical:Composition" xmi:id="89327d9c-b7a9-4aa0-a5ab-73aee11f8561" lowerBound="1" upperBound="1" rolename="rotationRate" type="EAID_00FEAF10_F102_46d1_9F47_15EAB262F4A1" realizes="e559c4a6-bd53-48d5-bfdd-742b5c41b38f" />
+        <composition xmi:type="logical:Composition" xmi:id="0ee6ab5c-6c34-43d4-98a6-d9c657ba7fc7" lowerBound="1" upperBound="1" rolename="temperature" type="EAID_4D93682B_D923_46db_BEBE_5316D34D5BA9" realizes="80c4222b-f2ff-4b6d-ae26-2ce66fcfdf87" />
+      </element>
+      <element xmi:type="logical:Association" xmi:id="ba50499a-05a3-4db8-baef-e7ce9c3722f8" name="EngineInstallation" description="The engines installed on an air vehicle." realizes="cdfa93f9-3eea-4314-84ca-782da53a4b72">
+        <composition xmi:type="logical:Composition" xmi:id="f118f07e-c691-4fbb-9455-f9c9180ccc50" lowerBound="1" upperBound="1" rolename="identifier" type="EAID_29A7DF39_BC02_4cf3_8899_D586B7220C67" realizes="f1e5ed67-066c-4166-8f0a-d1a4a672a04c" />
+        <participant xmi:type="logical:Participant" xmi:id="b36e2331-e520-4956-8381-2180c80daa91" lowerBound="1" upperBound="1" sourceLowerBound="1" sourceUpperBound="2" rolename="vehicle" type="a0bae48f-b866-40ae-bdad-86a73fb161c0" realizes="33e5974a-8bbc-4901-b2a6-70761dc169d9" />
+        <participant xmi:type="logical:Participant" xmi:id="88fac95f-c9b9-430a-8f8f-7ec0cebc91dd" lowerBound="1" upperBound="1" sourceLowerBound="0" sourceUpperBound="1" rolename="engine" type="f2c794e4-4e96-436a-b10f-9ecfb03609db" realizes="c4e41b0a-e20e-4b37-9aab-3382a469354d" />
+      </element>
+    </ldm>
+    <pdm xmi:type="datamodel:PlatformDataModel" xmi:id="1d72da3c-eccd-4917-bf60-db34e7ae35ab" name="HelicopterAvionics_Platform" description="">
+      <element xmi:type="platform:Entity" xmi:id="dcf7cc9f-17db-4208-80c4-c1ac7e3a9855" name="AirVehicle" description="A uniquely identifiable vehicle capable of atmospheric flight." realizes="a0bae48f-b866-40ae-bdad-86a73fb161c0">
+        <composition xmi:type="platform:Composition" xmi:id="18d43074-1f62-44ae-9ab3-801d7c3c6071" upperBound="1" lowerBound="1" rolename="identifier" type="9f1b9bfc-5b00-4d8b-87af-f5618d730c6b" realizes="2c1183dd-58ef-49c6-9552-70ea51bfea1e" />
+        <composition xmi:type="platform:Composition" xmi:id="3dd7b6f2-6888-4f45-a661-9e63f532f037" upperBound="1" lowerBound="1" rolename="position" type="5400221b-39bd-4fad-b472-cab03006081a" realizes="b21ae0ce-deba-403e-a658-a72e1a626e3e" />
+        <composition xmi:type="platform:Composition" xmi:id="db6456f3-2c6b-48c7-a034-a4f8608cc8ef" upperBound="1" lowerBound="1" rolename="speed" precision="0.001" type="5b70ee1d-a3d3-4b71-9563-32d6da47e44f" realizes="4afc5662-5a15-411b-9bc2-77985e8bf91f" />
+        <composition xmi:type="platform:Composition" xmi:id="c67f3597-a0c7-4d1e-bf7e-7a061890e697" upperBound="1" lowerBound="1" rolename="attitude" type="36bba692-7454-4cde-aa46-fb7549f435cf" realizes="42fbbad0-4448-4915-bc89-7774bfd85160" />
+        <composition xmi:type="platform:Composition" xmi:id="9fbc7545-eb0c-49f3-9cd7-71b43abcaeef" upperBound="1" lowerBound="0" rolename="grossWeight" precision="0.001" type="91fddec2-9ddb-423b-937f-cf239ebb3c65" realizes="886fb7f1-554d-4177-b9bf-818f092b2394" />
+        <composition xmi:type="platform:Composition" xmi:id="255c2009-7871-4e0f-b84d-3162c4d8c699" upperBound="1" lowerBound="1" rolename="speedMach" precision="0.001" type="994f6e70-17a4-42ce-acae-dd5c56378924" realizes="5204ba71-e3e9-4b61-847b-9b249833fac2" />
+      </element>
+      <element xmi:type="platform:String" xmi:id="9f1b9bfc-5b00-4d8b-87af-f5618d730c6b" name="Name_Meas_String" description="Platform realization of Name_Meas" realizes="EAID_29A7DF39_BC02_4cf3_8899_D586B7220C67" />
+      <element xmi:type="platform:Struct" xmi:id="5400221b-39bd-4fad-b472-cab03006081a" name="Position_ECEF_Meas_Struct" description="Platform realization of Position_ECEF_Meas" realizes="_HIqhDQExEeSj3_IywtjKpA">
+        <member xmi:type="platform:StructMember" xmi:id="134a68cb-52a2-4ce6-8d05-cb9932cd0188" rolename="positionECEFX" precision="0.001" type="38169d53-607d-4763-b244-c5cdaaed8609" />
+        <member xmi:type="platform:StructMember" xmi:id="9b528481-00b7-4199-9063-7456310d7ecb" rolename="positionECEFY" precision="0.001" type="abcdd8e7-455e-4f3c-8e9e-bc73adfbdd5e" />
+        <member xmi:type="platform:StructMember" xmi:id="d6be34d0-7817-4bfa-b1df-36c3659d3bb3" rolename="positionECEFZ" precision="0.001" type="aec78922-8e49-45af-8c81-4c6d7b369609" />
+      </element>
+      <element xmi:type="platform:Double" xmi:id="38169d53-607d-4763-b244-c5cdaaed8609" name="Position_ECEF_X_MeasAxis_Double" description="Platform realization of Position_ECEF_X_MeasAxis" realizes="_HIqhDwExEeSj3_IywtjKpA" />
+      <element xmi:type="platform:Double" xmi:id="abcdd8e7-455e-4f3c-8e9e-bc73adfbdd5e" name="Position_ECEF_Y_MeasAxis_Double" description="Platform realization of Position_ECEF_Y_MeasAxis" realizes="_HIqhEQExEeSj3_IywtjKpA" />
+      <element xmi:type="platform:Double" xmi:id="aec78922-8e49-45af-8c81-4c6d7b369609" name="Position_ECEF_Z_MeasAxis_Double" description="Platform realization of Position_ECEF_Z_MeasAxis" realizes="_HIqhEwExEeSj3_IywtjKpA" />
+      <element xmi:type="platform:Double" xmi:id="5b70ee1d-a3d3-4b71-9563-32d6da47e44f" name="Speed_Meas_Double" description="Platform realization of Speed_Meas" realizes="EAID_8C5A362E_D672_4335_B72E_C2CC6252F884" />
+      <element xmi:type="platform:Struct" xmi:id="36bba692-7454-4cde-aa46-fb7549f435cf" name="Body_Frame_Attitude_Meas_Struct" description="Platform realization of Body_Frame_Attitude_Meas" realizes="EAID_71E81CF0_EAF6_44d4_BD02_86707A5FC113">
+        <member xmi:type="platform:StructMember" xmi:id="77d170b3-f605-43cd-ab2f-54ea2e0b538b" rolename="bodyFramePitch" precision="0.001" type="76ad960b-c7be-496d-a950-6a8dec7526e8" />
+        <member xmi:type="platform:StructMember" xmi:id="69a16796-a828-42df-a855-0816e49cb660" rolename="bodyFrameRoll" precision="0.001" type="0a43ddd1-1dd9-4ce0-baa5-e99090b0dfa7" />
+        <member xmi:type="platform:StructMember" xmi:id="f9e9677e-7423-4c20-be88-82647a9e8f61" rolename="bodyFrameYaw" precision="0.001" type="9f33dc62-58e9-4868-92fc-44682fb3b509" />
+      </element>
+      <element xmi:type="platform:Double" xmi:id="76ad960b-c7be-496d-a950-6a8dec7526e8" name="Body_Frame_Pitch_MeasAxis_Double" description="Platform realization of Body_Frame_Pitch_MeasAxis" realizes="EAID_D2CAC852_73A3_4aec_9790_9640043C825C" />
+      <element xmi:type="platform:Double" xmi:id="0a43ddd1-1dd9-4ce0-baa5-e99090b0dfa7" name="Body_Frame_Roll_MeasAxis_Double" description="Platform realization of Body_Frame_Roll_MeasAxis" realizes="EAID_C3BAB08D_406E_4267_B08C_E97972CB018C" />
+      <element xmi:type="platform:Double" xmi:id="9f33dc62-58e9-4868-92fc-44682fb3b509" name="Body_Frame_Yaw_MeasAxis_Double" description="Platform realization of Body_Frame_Yaw_MeasAxis" realizes="EAID_821137A0_2FF0_4ad2_8E68_8EC50128AD03" />
+      <element xmi:type="platform:Double" xmi:id="91fddec2-9ddb-423b-937f-cf239ebb3c65" name="Mass_Meas_Double" description="Platform realization of Mass_Meas" realizes="EAID_AB8973A2_514B_4406_85DE_695868C93C82" />
+      <element xmi:type="platform:Double" xmi:id="994f6e70-17a4-42ce-acae-dd5c56378924" name="Speed_Mach_Meas_Double" description="Platform realization of Speed_Mach_Meas" realizes="EAID_19404409_94A6_498e_B419_BD492CAE745F" />
+      <element xmi:type="platform:Entity" xmi:id="bee2ef42-ae6b-4f8f-bcaa-500ec66cc14e" name="Engine" description="A machine that converts fuel into shaft power." realizes="f2c794e4-4e96-436a-b10f-9ecfb03609db">
+        <composition xmi:type="platform:Composition" xmi:id="74379b28-2b85-4ba3-a5cb-a4de16f70090" upperBound="1" lowerBound="1" rolename="identifier" type="9f1b9bfc-5b00-4d8b-87af-f5618d730c6b" realizes="cbc24c2d-1450-443e-8c4f-ef937515cc4f" />
+        <composition xmi:type="platform:Composition" xmi:id="9215373a-1f52-40a2-849a-0e4d1e741769" upperBound="1" lowerBound="1" rolename="torque" precision="0.001" type="213dcbe1-cec9-42d4-94c7-f56aafd2e860" realizes="559bd0d1-9234-48f6-8b71-be86e12446ca" />
+        <composition xmi:type="platform:Composition" xmi:id="cbbcc763-4210-4e14-b820-2a46afb93cd0" upperBound="1" lowerBound="1" rolename="rotationRate" precision="0.001" type="27513828-96bf-4f70-85f7-3c5ab46bc80e" realizes="89327d9c-b7a9-4aa0-a5ab-73aee11f8561" />
+        <composition xmi:type="platform:Composition" xmi:id="b5587aea-6260-4ce4-b07d-cc934c70dbec" upperBound="1" lowerBound="1" rolename="temperature" precision="0.001" type="f16b289d-467f-4c9b-93bb-9c5537f33d89" realizes="0ee6ab5c-6c34-43d4-98a6-d9c657ba7fc7" />
+      </element>
+      <element xmi:type="platform:Double" xmi:id="213dcbe1-cec9-42d4-94c7-f56aafd2e860" name="Torque_Meas_Double" description="Platform realization of Torque_Meas" realizes="EAID_0306815A_D122_4fa8_9C28_68ECDF99374F" />
+      <element xmi:type="platform:Double" xmi:id="27513828-96bf-4f70-85f7-3c5ab46bc80e" name="Angular_Velocity_Meas_Double" description="Platform realization of Angular_Velocity_Meas" realizes="EAID_00FEAF10_F102_46d1_9F47_15EAB262F4A1" />
+      <element xmi:type="platform:Double" xmi:id="f16b289d-467f-4c9b-93bb-9c5537f33d89" name="Temperature_Meas_Double" description="Platform realization of Temperature_Meas" realizes="EAID_4D93682B_D923_46db_BEBE_5316D34D5BA9" />
+      <element xmi:type="platform:Association" xmi:id="4b773179-51d0-43e7-810c-46ade2fb443d" name="EngineInstallation" description="The engines installed on an air vehicle." realizes="ba50499a-05a3-4db8-baef-e7ce9c3722f8">
+        <composition xmi:type="platform:Composition" xmi:id="62da77ad-435b-4d9f-bbca-2b2b21a32b01" upperBound="1" lowerBound="1" rolename="identifier" type="9f1b9bfc-5b00-4d8b-87af-f5618d730c6b" realizes="f118f07e-c691-4fbb-9455-f9c9180ccc50" />
+        <participant xmi:type="platform:Participant" xmi:id="fc65ea6f-1571-4d24-a236-9cb2c230feb2" upperBound="1" lowerBound="1" sourceLowerBound="1" sourceUpperBound="2" rolename="vehicle" type="dcf7cc9f-17db-4208-80c4-c1ac7e3a9855" realizes="b36e2331-e520-4956-8381-2180c80daa91" />
+        <participant xmi:type="platform:Participant" xmi:id="6c21e031-0da3-4507-b9e9-d1feba4897f0" upperBound="1" lowerBound="1" sourceLowerBound="0" sourceUpperBound="1" rolename="engine" type="bee2ef42-ae6b-4f8f-bcaa-500ec66cc14e" realizes="88fac95f-c9b9-430a-8f8f-7ec0cebc91dd" />
+      </element>
+    </pdm>
+    <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="EAID_3511E63F_1D0B_4e10_A561_57648BBF67D4" name="Conceptual_Model">
+      <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="SDM_790A8C2B_091D_4D9B_B708_EAEEA707CB23" name="FACE_Shared_Data_Model_Conceptual">
+        <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="EAID_B39E9DAD_7B4E_4eff_89C0_FCD963B8235C" name="Observables">
+          <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="EAID_23E097F2_6E1A_4d74_B068_649072247CC5" name="Angle">
+            <element xmi:type="conceptual:Observable" xmi:id="EAID_5977632F_0313_4d51_82A4_E716D94C7D7D" name="Angle" description="Divergence of two straight lines from a common point or of two planes from a common line.  This should typically be used within an Association indicating the angle between two associated entities." />
+          </cdm>
+          <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="EAID_5D8EBA55_61ED_4e7e_8F29_9F619CA59DC0" name="Force">
+            <element xmi:type="conceptual:Observable" xmi:id="EAID_69A1D868_1DE4_4fce_9C0B_7A47AB1FC46B" name="Torque" description="Twisting force that tends to cause rotation." />
+          </cdm>
+          <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="EAID_9CF8817E_BFC5_4933_BEDB_629449526974" name="Identifier">
+            <element xmi:type="conceptual:Observable" xmi:id="EAID_B14C698C_13F8_434c_9D67_54CF514CA74E" name="Identifier" description="Distinguishes an item from other items.  The uniqueness of this identifier should be quantified in the realized measurement.  Identifiers may best be used in the context of an association to capture how one associated entity refers to another." />
+          </cdm>
+          <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="EAID_7C07FAB4_CDF5_4a09_9787_55E357205B81" name="Length">
+            <element xmi:type="conceptual:Observable" xmi:id="EAID_80D92BE8_8DF0_4f7c_82A6_CBF5DF17443A" name="Distance" description="Amount of separation between two points." />
+          </cdm>
+          <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="EAID_6133412F_3EAA_4a9b_8B54_C2A30F2E4A0C" name="Mass">
+            <element xmi:type="conceptual:Observable" xmi:id="EAID_5D0D98B4_F3C5_4131_ACA9_A6CBCDEE8F6B" name="Mass" description="Amount of matter in a physical body (solid, liquid, gas) which determines the body's resistance to being accelerated by a force and the strength of its mutual gravitational attraction with other bodies." />
+          </cdm>
+          <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="EAID_259A9F0C_5DB1_4fb3_B9E2_C0EBB9654C1B" name="Orientation">
+            <element xmi:type="conceptual:Observable" xmi:id="EAID_AB3FAE18_6F92_4a74_812F_77AF2DCD6F6F" name="Orientation" description="Angular position of an object relative to a fixed reference frame that describes how the object is placed." />
+          </cdm>
+          <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="EAID_87B06E46_6F77_4b0f_B10F_811F93CF30BF" name="Position">
+            <element xmi:type="conceptual:Observable" xmi:id="EAID_7CA3D9F9_0614_4f82_A971_D2367427403F" name="Position" description="Location of an item relative to a fixed reference frame." />
+          </cdm>
+          <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="EAID_82448C3A_F8D7_4ffd_A311_F530C41FA5ED" name="Rate">
+            <element xmi:type="conceptual:Observable" xmi:id="EAID_21309243_2D0E_4536_8135_69F86BE3D515" name="AngularVelocity" description="Norm of a vector of angular motion of the target body." />
+            <element xmi:type="conceptual:Observable" xmi:id="EAID_06B460A8_5CEC_4e63_9607_4413DB527E37" name="Speed" description="Rate at which an object covers a distance." />
+          </cdm>
+          <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="EAID_C48D59AA_06DF_480b_A3DE_113C0620BD16" name="Temperature">
+            <element xmi:type="conceptual:Observable" xmi:id="EAID_2912B4B3_E784_4796_A911_6CE50C6872FB" name="Temperature" description="Average kinetic energy of particles in an item (i.e., how hot or cold the item is)." />
+          </cdm>
+        </cdm>
+        <cdm xmi:type="datamodel:ConceptualDataModel" xmi:id="SDM_0A792AAE_04F2_48DB_B8EB_82B4911363BC" name="BasisEntities">
+          <element xmi:type="conceptual:BasisEntity" xmi:id="SDM_7523381A_1310_4F1E_87DE_AD849788FED2" name="Object" description="An entity or item that possesses physical substance and is capable of being detected or observed through the use of one's senses." />
+        </cdm>
+      </cdm>
+    </cdm>
+    <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_9BA39F14_4927_484a_B00F_7D1C8B0CC103" name="FACE_Shared_Data_Model_Logical">
+      <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_1D413311_4852_40a3_8919_33A7AD77146E" name="CoordinateSystems">
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_5F7EE196_6B19_4727_BBA7_C39452D13B3C" name="Cartesian">
+          <element xmi:type="logical:CoordinateSystem" xmi:id="EAID_D73E1979_E607_48ce_A01F_2EAD5226614D" name="Cartesian_X_CoordSys" description="One dimensional Cartesian coordinate system." axis="EAID_3EFC05DA_4D3A_4e3d_8AEC_C9FEC8D85087" axisRelationshipDescription="There is only one axis." angleEquation="n/a" distanceEquation="d = x2-x1" />
+          <element xmi:type="logical:CoordinateSystem" xmi:id="EAID_E16B78B2_B2BA_43e5_837E_018DC1FD621C" name="Cartesian_3D_CoordSys" description="Three dimensional Cartesian coordinate system." axis="EAID_3EFC05DA_4D3A_4e3d_8AEC_C9FEC8D85087 EAID_185CD9A8_B677_41ab_907D_C7F232756DCE EAID_C74601C9_0E7A_483b_AD4C_28D64BE141E3" axisRelationshipDescription="Axes are orthogonal to each other." angleEquation="theta = inverse cos ((a dot b)/(|a|*|b|)), where a and b are vectors." distanceEquation="d = sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)" />
+          <element xmi:type="logical:CoordinateSystemAxis" xmi:id="EAID_3EFC05DA_4D3A_4e3d_8AEC_C9FEC8D85087" name="Cartesian_X_CoordSysAxis" description="X Axis of Cartesian coordinate system." />
+          <element xmi:type="logical:CoordinateSystemAxis" xmi:id="EAID_185CD9A8_B677_41ab_907D_C7F232756DCE" name="Cartesian_Y_CoordSysAxis" description="Y Axis of Cartesian coordinate system" />
+          <element xmi:type="logical:CoordinateSystemAxis" xmi:id="EAID_C74601C9_0E7A_483b_AD4C_28D64BE141E3" name="Cartesian_Z_CoordSysAxis" description="Z Axis of Cartesian coordinate system" />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_2B1A0762_108D_4847_847B_A2D4E9AD34E2" name="Rotational">
+          <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_2F574B24_9B1C_465d_97F9_F6E55D23243B" name="Tait_BryanRotations">
+            <element xmi:type="logical:CoordinateSystem" xmi:id="EAID_A32C05F7_2731_4820_938D_5D7CE852CE37" name="Rotation_3D_CoordSys" description="Three axis rotational Coordinate System" axis="EAID_683B5E99_B521_4b62_B781_93BADAEAF8DA EAID_E788C011_C6AB_4a7a_99EF_3F872C23AF74 EAID_0A7B1219_906D_4aa0_A81F_9D397C9F60E0" axisRelationshipDescription="Right-handed orthogonal" angleEquation="Alpha = R(rotation Matrix) X v(initial vector)" distanceEquation="NA" />
+            <element xmi:type="logical:CoordinateSystemAxis" xmi:id="EAID_683B5E99_B521_4b62_B781_93BADAEAF8DA" name="Rotation_Phi_CoordSysAxis" description="The Phi vector, measuring rotation about the rotated local X (x'') axis." />
+            <element xmi:type="logical:CoordinateSystemAxis" xmi:id="EAID_E788C011_C6AB_4a7a_99EF_3F872C23AF74" name="Rotation_Psi_CoordSysAxis" description="The Psi vector, measuring rotation about the Fixed Coordinate System z axis." />
+            <element xmi:type="logical:CoordinateSystemAxis" xmi:id="EAID_0A7B1219_906D_4aa0_A81F_9D397C9F60E0" name="Rotation_Theta_CoordSysAxis" description="The Theta vector, measuring rotation about the rotated local Y (N, y') axis." />
+          </ldm>
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_C6D9C82F_78FB_4266_9615_7A637566A37F" name="Scalar">
+          <element xmi:type="logical:CoordinateSystem" xmi:id="EAID_6DABCD14_6669_485d_A1E7_B192E1AF0275" name="Scalar_CoordSys" description="A scale for one dimensional scalar measurements" axis="EAID_28244BCE_7916_4b0e_AD94_BACAF6B3567F" axisRelationshipDescription="n/a" angleEquation="n/a" distanceEquation="|v2-v1|" />
+          <element xmi:type="logical:CoordinateSystemAxis" xmi:id="EAID_28244BCE_7916_4b0e_AD94_BACAF6B3567F" name="Scalar_CoordSysAxis" description="A scale for one dimensional scalar measurements" />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_E26AFB94_7E63_47b5_A95F_373A0B2B8F3B" name="Discrete">
+          <element xmi:type="logical:CoordinateSystem" xmi:id="EAID_9073ABED_00F3_4b1f_8045_9AE46DBC3456" name="Discrete_CoordSys" description="Coordinate system used to model sets of discrete states (e.g., enumerations)." axis="EAID_DBE6EC88_CB55_4a45_8937_D79C72C5D688" axisRelationshipDescription="n/a" angleEquation="n/a" distanceEquation="n/a" />
+          <element xmi:type="logical:CoordinateSystemAxis" xmi:id="EAID_DBE6EC88_CB55_4a45_8937_D79C72C5D688" name="Discrete_CoordSysAxis" description="The axis used to represent a set of discrete states (e.g., a set of enumerations)" />
+        </ldm>
+      </ldm>
+      <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_6E6385F7_641B_446e_BC94_0298C7D73125" name="LogicalValueTypes" description="The types available to represent the values of Measures">
+        <element xmi:type="logical:NonNegativeReal" xmi:id="EAID_1EA04603_631A_403e_82FD_D6E5825D1F31" name="NonNegativeReal" description="A real number ranging from 0 to +infinity" />
+        <element xmi:type="logical:Real" xmi:id="EAID_7CB1E0A3_7D27_45fa_BF9E_22EB15886D68" name="Real" description="A type to represent any numeric quantity along a continuous line. Real numbers include all rational and irrational numbers" />
+        <element xmi:type="logical:String" xmi:id="EAID_B93CB919_D464_4577_82EB_0298B395EDB4" name="String" description="A type used to represent an ordered set of characters in some written language" />
+      </ldm>
+      <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_7F48F8D3_EBBB_43d4_A3FC_28E4C02FD6D7" name="Units">
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_34A3104E_B9CC_4d0c_B1ED_7A8A9A725886" name="Percentage">
+          <element xmi:type="logical:Unit" xmi:id="EAID_68A9F947_C54C_4c06_84C6_29E302284981" name="Percent" description="Unit of measure represented as a number or ratio expressed as a fraction of 100." />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_8E0AE736_DA76_4d8e_904C_1A89CB353790" name="Angle">
+          <element xmi:type="logical:Unit" xmi:id="EAID_DDC5A152_31FF_4e32_815A_3A1EE216C85A" name="Radians" description="Unit of measure for angular measurement equal to the length of a corresponding arc of a unit circle, one radian is just under 57.3 degrees. It is a SI derived unit." />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_64408E5C_0BF5_48cd_A9C8_196D035D628E" name="Length">
+          <element xmi:type="logical:Unit" xmi:id="EAID_0A9F29A7_3ABC_4790_9E6D_CEBD6C7DBE5E" name="Meters" description="Unit of measure for representing length equal to the distance traveled in a vacuum by light in 1/299, 782, 458 second or to about 39.37 inches. An SI Unit." />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_8145F73A_1151_4a74_A2CB_F0A732321088" name="Mass">
+          <element xmi:type="logical:Unit" xmi:id="EAID_A21827D1_48AF_4e25_A534_D2CDAE199D76" name="Kilograms" description="Unit of measure for representing the mass equal to the International Prototype of the Kilogram." />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_C00995EC_762D_4025_97A8_93F26514E05A" name="MomentOfForce">
+          <element xmi:type="logical:Unit" xmi:id="EAID_C0B1C69D_4742_4acf_82CD_DB92D5878FAA" name="NewtonMeters" description="Unit of measure for representing torque resulting from a force of one newton applied perpendicularly to a moment arm which is one meter long. An SI unit." />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_56EEC7F8_8058_43af_83D2_11480E771BBE" name="Speed">
+          <element xmi:type="logical:Unit" xmi:id="EAID_D656A860_B181_4712_B6C0_3CC4761A682D" name="MetersPerSecond" description="Unit of measure for representing speed and velocity. An SI derived unit." />
+          <element xmi:type="logical:Unit" xmi:id="EAID_C21F5F62_131A_4807_894F_A58BF924B164" name="RadiansPerSecond" description="Unit of measure for representing rotational speed, defined by the change in orientation of an object, in radians every second. An SI Unit." />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_84B65442_5510_48d5_9976_18707D937C5A" name="Temperature">
+          <element xmi:type="logical:Unit" xmi:id="EAID_C06308E5_8978_48e2_963B_596CFB8C04A4" name="DegreesKelvin" description="Unit of measure for representing temperature at which all thermal motion ceases in the classical description of thermodynamics. An SI unit." />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_43329893_F8AF_41cd_8872_35C8FFBFEFCA" name="UnitlessDimensionless">
+          <element xmi:type="logical:Unit" xmi:id="EAID_0C482F2C_A548_4cf1_B9AD_5086FD62C41B" name="Unitless" description="A &quot;placeholder&quot; to specify for values that have no engineering units or where units are not meaningful, but a Unit specification is required" />
+        </ldm>
+      </ldm>
+      <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_FD83CB19_A234_48f5_9EA5_0140BB39AB79" name="ValueTypeUnits">
+        <element xmi:type="logical:ValueTypeUnit" xmi:id="EAID_21572174_353B_4fb9_92AB_66D35B6D1D45" name="NonNegativeRealMetersPerSecond" description="Meters per second as a non-negative real numerical representation." unit="EAID_D656A860_B181_4712_B6C0_3CC4761A682D" valueType="EAID_1EA04603_631A_403e_82FD_D6E5825D1F31" />
+        <element xmi:type="logical:ValueTypeUnit" xmi:id="EAID_8AEE5DA4_5925_412c_9D23_D625B93B0665" name="RealKelvin" description="Value in Degrees Kelvin" unit="EAID_C06308E5_8978_48e2_963B_596CFB8C04A4" valueType="EAID_7CB1E0A3_7D27_45fa_BF9E_22EB15886D68" />
+        <element xmi:type="logical:ValueTypeUnit" xmi:id="EAID_B4409B5D_DA7B_4d42_9A81_C62B97A89B11" name="RealKilogram" description="Mass described in the real numerical value of Kilograms." unit="EAID_A21827D1_48AF_4e25_A534_D2CDAE199D76" valueType="EAID_7CB1E0A3_7D27_45fa_BF9E_22EB15886D68" />
+        <element xmi:type="logical:ValueTypeUnit" xmi:id="_vZiY3wg5EeSFspy8Kj3F4Q" name="RealMeters" description="Meters representation as a Real" unit="EAID_0A9F29A7_3ABC_4790_9E6D_CEBD6C7DBE5E" valueType="EAID_7CB1E0A3_7D27_45fa_BF9E_22EB15886D68" />
+        <element xmi:type="logical:ValueTypeUnit" xmi:id="EAID_2E982ED3_8795_413c_9E7D_AF1362B8E313" name="RealNewtonMeters" description="Real newton meters" unit="EAID_C0B1C69D_4742_4acf_82CD_DB92D5878FAA" valueType="EAID_7CB1E0A3_7D27_45fa_BF9E_22EB15886D68" />
+        <element xmi:type="logical:ValueTypeUnit" xmi:id="EAID_32D64A1E_4E12_41f2_802F_E09F36EC367A" name="RealPercentage" description="Percentage represented as a real value." unit="EAID_68A9F947_C54C_4c06_84C6_29E302284981" valueType="EAID_1EA04603_631A_403e_82FD_D6E5825D1F31" />
+        <element xmi:type="logical:ValueTypeUnit" xmi:id="EAID_222F7273_01B5_4e83_B616_DFEC1E04ABED" name="RealRadiansPerSecond" description="Orientation velocity in radians per second as a real numerical representation." unit="EAID_C21F5F62_131A_4807_894F_A58BF924B164" valueType="EAID_7CB1E0A3_7D27_45fa_BF9E_22EB15886D68" />
+        <element xmi:type="logical:ValueTypeUnit" xmi:id="EAID_D0C34A2D_4DF4_435b_BD0D_39375F4DC173" name="StringUnitless" description="The StringUnitless ValueType is typically used for text based measurement systems." unit="EAID_0C482F2C_A548_4cf1_B9AD_5086FD62C41B" valueType="EAID_B93CB919_D464_4577_82EB_0298B395EDB4" />
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_5E4B31C0_2934_4b1b_A705_FD7B78AB7323" name="VTUConstraints">
+          <element xmi:type="logical:ValueTypeUnit" xmi:id="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" name="RealRadiansNegPIThruPIInclusive" description="Real radians from -Pi through Pi (-Pi &lt;= N =&lt; Pi)" unit="EAID_DDC5A152_31FF_4e32_815A_3A1EE216C85A" valueType="EAID_7CB1E0A3_7D27_45fa_BF9E_22EB15886D68">
+            <constraint xmi:type="logical:RealRangeConstraint" xmi:id="EAID_F681128B_4B28_4219_A478_01AFA1370B62" name="Minus_Pi_To_Pi_Inc_Constraint" description="-PI &lt;= N =&lt; PI" lowerBound="-3.1415927" upperBound="3.1415927" />
+          </element>
+        </ldm>
+      </ldm>
+      <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_5AB3187A_C693_4d3d_9218_2CED00F96DC8" name="LandMarks">
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_03631913_CE44_4aa5_88D3_63FF2683AF4E" name="EarthFrameLandmarks">
+          <element xmi:type="logical:Landmark" xmi:id="_qfQeQAE1EeSj3_IywtjKpA" name="EarthCenter" description="The center of the Mass of the Earth" />
+          <element xmi:type="logical:Landmark" xmi:id="EAID_9EB09F9B_3761_4d81_B802_BEB61ABAFD64" name="NorthPoleAtPrimeMeridian" description="Describes the position of the North Pole at the Prime Meridian." />
+          <element xmi:type="logical:Landmark" xmi:id="_jDNG8AE2EeSj3_IywtjKpA" name="PrimeMeridianEquatorSurface" description="Describes the point of Intersection of the prime meridian, the equator, and the surface of the earth." />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_BC319A47_C930_4249_8D89_61D5085B1756" name="AngularVelocityLandmarks">
+          <element xmi:type="logical:Landmark" xmi:id="EAID_C33668AC_6B16_4868_B8DF_EFCD6DF0F440" name="PiRadiansPerSecondAngularVelocityLandmark" description="Landmark indicating an angular rate of Pi radians per second." />
+          <element xmi:type="logical:Landmark" xmi:id="EAID_3D64786C_A7B2_496d_818E_3D426333E4B7" name="ZeroAngularVelocityLandmark" description="Angular velocity landmark representing a zero angular velocity (i.e., no rotation)" />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_9B4979E6_2648_41b3_B77B_09B193C47BCB" name="BodyFrameAttiudeLandmark">
+          <element xmi:type="logical:Landmark" xmi:id="EAID_39753BD3_1FF4_47ca_A367_845117E99553" name="BodyAttitudeOriginLandmark" description="The point at which the body attitude is aligned to the local level frame and has no rotation in any of the three axes that originate at the vehicle center of gravity (longitudinal, lateral, and vertical)." />
+          <element xmi:type="logical:Landmark" xmi:id="EAID_913ABE8D_D741_4b8e_AA57_E015677CB52D" name="BodyAttitudePiOver2RadianLeftRoll" description="The orientation of the body with respect to the vertical axis (or lateral axis) after a Pi/2 radian rotation along the longitudinal axis (a roll to left)" />
+          <element xmi:type="logical:Landmark" xmi:id="EAID_3E7D915F_92BA_4d27_BC1A_52D9915CAFEF" name="BodyAttitudePiOver4RadianUpPitch" description="The orientation of the body with respect to the longitudinal (or vertical axis) after a Pi/4 radian rotation along the lateral axis (a pitch up)" />
+          <element xmi:type="logical:Landmark" xmi:id="EAID_F8CBB773_7EC3_4cf3_A6BF_322F5E0611A2" name="BodyAttitudePiOver6RadianLeftYaw" description="The orientation of the body with respect to the longitudinal axis (or lateral axis) after a -Pi/6 radian rotation along the vertical axis (a yaw left)" />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_379D18D5_787E_4a60_ACF7_2E1334620243" name="MassLandmarks" description="Collection of landmark elements applicable to Mass measurements.">
+          <element xmi:type="logical:Landmark" xmi:id="EAID_F5EE0165_F768_43ea_8E46_19F80DA779FF" name="OneKilogramLandmark" description="The one kilogram mass for a body as measured when the body is a rest relative to an observer, an inherent property of the body." />
+          <element xmi:type="logical:Landmark" xmi:id="EAID_894D6C59_4EAA_470a_B61A_D5561C678545" name="ZeroMassLandmark" description="No recorded object mass." />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_E69B26E5_875C_4325_AF95_BD44D4C2B6DD" name="SpeedLandmarks">
+          <element xmi:type="logical:Landmark" xmi:id="EAID_E463202C_BB78_4ea0_ACCE_34527B0C18C5" name="OneMeterPerSecondLandmark" description="One meter per second" />
+          <element xmi:type="logical:Landmark" xmi:id="EAID_7D5FCB19_24EB_4641_BA39_BD21319038CD" name="ZeroSpeedLandmark" description="Zero speed." />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_84DB3782_2285_445d_8349_10B5D5BB5708" name="TemperatureLandmarks">
+          <element xmi:type="logical:Landmark" xmi:id="EAID_99B14262_EA23_4511_A3F0_3546D028849D" name="AbsoluteZero" description="The lower limit of the thermodynamic temperature scale, a fictitious state at which the enthalpy and entropy of a cooled ideal gas reaches its minimum value (-459.67 deg F, -273.15 deg C, 0 deg K)" />
+          <element xmi:type="logical:Landmark" xmi:id="EAID_CED1C8C6_F278_4501_A043_E59507D5CF90" name="BoilingPointOfWater" description="Boiling point of water at 1 atmosphere pressure (212 deg F, 671.67 deg R, 100 deg C, 373.15 deg K)" />
+          <element xmi:type="logical:Landmark" xmi:id="EAID_F1FC1D80_0D3E_402b_B1BE_6271F0BC9DED" name="FreezingPointOfWater" description="Freezing point of water at 1 atmosphere pressure (32 deg F, 491.67 deg R, 0 deg C, 273.15 deg K)" />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_6CA6C2B7_0436_414a_B387_95B15A033D83" name="TorqueLandmarks">
+          <element xmi:type="logical:Landmark" xmi:id="EAID_12C94E15_7436_4c2e_891F_279398A2CD96" name="OneNewtonMeterLandmark" description="Unit value of torque representing 1 newton of force applied to a moment arm of 1 meter." />
+          <element xmi:type="logical:Landmark" xmi:id="EAID_0A16B1C3_3293_4b6d_AE0B_CD5DB0606EC2" name="ZeroTorqueLandmark" description="No measurable torque." />
+        </ldm>
+      </ldm>
+      <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_0E63CB66_39AF_44bb_8FAC_139C928A0B96" name="MeasurementSystems">
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_2DB1AAD2_3837_4903_96CD_F4D80E1639FD" name="GeneralPercentMeasurementSystems">
+          <element xmi:type="logical:Landmark" xmi:id="EAID_3AA29924_8FEE_46ab_898A_1871CBF25D30" name="ZeroPercentLandmark" description="The zero point for a general percent scale." />
+          <element xmi:type="logical:Landmark" xmi:id="EAID_C304D56E_CF5B_4079_8DF9_F4190C8F654D" name="HundredPercentLandmark" description="The landmark for 100% nominal capability for the general percent scale." />
+          <element xmi:type="logical:MeasurementSystem" xmi:id="EAID_31BC79FD_57E1_45bd_81EB_2FA5875F8A53" name="General_Percent_MeasSys" description="A scalar for unitless percent measurements. The 100% reference point is a configuration parameter of the intended measurement." measurementSystemAxis="EAID_81EE33FE_5828_4ee9_ABC0_FB982F861E37" coordinateSystem="EAID_6DABCD14_6669_485d_A1E7_B192E1AF0275" externalStandardReference="N/A" orientation="Scalar">
+            <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_86CB7423_FFF8_4385_A5DF_3AA3DCC5A9E7" name="ZeroPointReferencePoint" description="The zero point for a general percentage scale." landmark="EAID_3AA29924_8FEE_46ab_898A_1871CBF25D30">
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_FBFD4C1F_0D71_4b96_9AFD_F868B15A0E6B" axis="EAID_81EE33FE_5828_4ee9_ABC0_FB982F861E37" value="0" valueTypeUnit="EAID_32D64A1E_4E12_41f2_802F_E09F36EC367A" />
+            </referencePoint>
+            <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_6CE70DDE_20C3_4b53_8E7C_26095E85A1B9" name="HundredPercentReferencePoint" description="The 100% nominal capability for the general percent scale." landmark="EAID_C304D56E_CF5B_4079_8DF9_F4190C8F654D">
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_ACD6EE98_E18B_4a86_8719_28BB3FE9BC36" axis="EAID_81EE33FE_5828_4ee9_ABC0_FB982F861E37" value="100" valueTypeUnit="EAID_32D64A1E_4E12_41f2_802F_E09F36EC367A" />
+            </referencePoint>
+          </element>
+          <element xmi:type="logical:MeasurementSystemAxis" xmi:id="EAID_81EE33FE_5828_4ee9_ABC0_FB982F861E37" name="General_Percent_MeasSysAxis" description="A scale for unitless percent measurements. The 100% reference point is a configuration parameter of the intended measurement." axis="EAID_28244BCE_7916_4b0e_AD94_BACAF6B3567F" defaultValueTypeUnit="EAID_32D64A1E_4E12_41f2_802F_E09F36EC367A" />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_56269F0B_8282_4c19_A244_DC614C031E66" name="BodyAttitudeMeasurementSystem">
+          <element xmi:type="logical:MeasurementSystem" xmi:id="EAID_449F4D2F_6805_4049_BD5B_FA27FD570EEF" name="Body_Attitude_MeasSys" description="Measurement system that provides rotational angle measurements of the local body frame with respect to an external fixed inertial frame using Tait-Bryan system." measurementSystemAxis="EAID_A4B9B253_9061_4f28_A8F7_89BFA86EE91A EAID_309DE716_2AA8_4eb3_A6EA_C0C37AA8CA84 EAID_1B9ED73D_796D_487c_85CC_15170C5E25E5" coordinateSystem="EAID_A32C05F7_2731_4820_938D_5D7CE852CE37" externalStandardReference="ISO 1151-2: 1985/Add 1: 1987" orientation="NED right handed orthogonal Tait-Bryan (z,y',x&quot;) measurement system">
+            <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_6E1B977A_72E0_4ab8_B306_536A8C90598D" name="BodyAttitudeOriginReferencePoint" description="Zero pitch, roll, and yaw rotation about the vehicle lateral, longitudinal, and vertical axes relative to the local tangent inertial reference frame at the location of the vehicle." landmark="EAID_39753BD3_1FF4_47ca_A367_845117E99553">
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_EDC548A1_5637_4908_A4D2_0A899EC2956D" axis="EAID_A4B9B253_9061_4f28_A8F7_89BFA86EE91A" value="0" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_20EB0A36_5BC1_46ab_A1AD_EDD770324146" axis="EAID_309DE716_2AA8_4eb3_A6EA_C0C37AA8CA84" value="0" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_89B80BC4_9CBE_4262_BFC6_AFB517CEA8B6" axis="EAID_1B9ED73D_796D_487c_85CC_15170C5E25E5" value="0" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+            </referencePoint>
+            <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_E60C87D2_31CD_4b48_B135_BEDAD66FC83F" name="LeftWingDownRoll2" description="Counter-Clockwise rotation about the vehicle longitudinal axis to a roll orientation with left wing pointing along the Z axis relative to the local tangent inertial reference frame at the location of the vehicle (a roll left to &quot;wing down&quot;)." landmark="EAID_913ABE8D_D741_4b8e_AA57_E015677CB52D">
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_E28610F6_BE61_482a_AD1A_0EA1CDA3F273" axis="EAID_309DE716_2AA8_4eb3_A6EA_C0C37AA8CA84" value="-Pi/2" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_717C9CCC_69BB_4df5_9A5A_8E733886E968" axis="EAID_A4B9B253_9061_4f28_A8F7_89BFA86EE91A" value="0" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_0A4CBA4C_A4C2_44cc_BD81_A0D57E5E5E7A" axis="EAID_1B9ED73D_796D_487c_85CC_15170C5E25E5" value="0" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+            </referencePoint>
+            <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_08D02DA1_7BF3_48bb_A71F_1B4CFF80BA79" name="VerticalPitch1" description="Rotation to a vertical pitch orientation about the vehicle lateral axis relative to the local tangent inertial reference frame at the location of the vehicle." landmark="EAID_3E7D915F_92BA_4d27_BC1A_52D9915CAFEF">
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_9BDD51F2_B21E_48df_A00E_5BF0A5DF7B40" axis="EAID_A4B9B253_9061_4f28_A8F7_89BFA86EE91A" value="Pi/2" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_7AA3C4FB_564D_4029_85D7_6EF0FE9BAD11" axis="EAID_309DE716_2AA8_4eb3_A6EA_C0C37AA8CA84" value="0" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_21776D5C_E4FE_43f0_9D07_1C6499C3E931" axis="EAID_1B9ED73D_796D_487c_85CC_15170C5E25E5" value="0" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+            </referencePoint>
+            <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_5A69D685_5CB3_456b_9EB5_1362DEC20D73" name="NoseLeftYaw2" description="Counter-Clockwise rotation about the vehicle vertical axis to a yaw orientation with nose pointing along the positive y axis relative to the local tangent inertial reference frame at the location of the vehicle (a yaw left)." landmark="EAID_F8CBB773_7EC3_4cf3_A6BF_322F5E0611A2">
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_A6FD8A95_4692_4947_A93B_58B5A5A3D625" axis="EAID_1B9ED73D_796D_487c_85CC_15170C5E25E5" value="-Pi/2" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_A660FC74_BA5D_4baf_9057_163ED0282462" axis="EAID_A4B9B253_9061_4f28_A8F7_89BFA86EE91A" value="0" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_C5187DAA_C4FB_43b0_839F_9BCD601F1C19" axis="EAID_309DE716_2AA8_4eb3_A6EA_C0C37AA8CA84" value="0" valueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+            </referencePoint>
+          </element>
+          <element xmi:type="logical:MeasurementSystemAxis" xmi:id="EAID_A4B9B253_9061_4f28_A8F7_89BFA86EE91A" name="Body_Attitude_Pitch_Rotation_MeasSysAxis" description="An axis running from the pilot's left to right in piloted aircraft, and parallel to the wings of a fixed winged aircraft. Rotation about this axis is called pitch." axis="EAID_0A7B1219_906D_4aa0_A81F_9D397C9F60E0" defaultValueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+          <element xmi:type="logical:MeasurementSystemAxis" xmi:id="EAID_309DE716_2AA8_4eb3_A6EA_C0C37AA8CA84" name="Body_Attitude_Roll_Rotation_MeasSysAxis" description="An axis drawn through the body of the vehicle from tail to nose in the direction of flight, or the direction the pilot faces. Rotation about this axis is called bank or roll." axis="EAID_683B5E99_B521_4b62_B781_93BADAEAF8DA" defaultValueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+          <element xmi:type="logical:MeasurementSystemAxis" xmi:id="EAID_1B9ED73D_796D_487c_85CC_15170C5E25E5" name="Body_Attitude_Yaw_Rotation_MeasSysAxis" description="Also known as the Normal axis is drawn from top to bottom, and perpendicular to the other two axes. Rotation about this axis is called yaw." axis="EAID_E788C011_C6AB_4a7a_99EF_3F872C23AF74" defaultValueTypeUnit="EAID_AADC4D73_088F_4aad_BEE1_9117FD97AE1E" />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_BA67C5CC_FB51_46c2_A580_03C06C68A6C9" name="PositionMeasurementSystem">
+          <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_C5E533B1_762D_4e2f_B8BA_3B71567F1A0B" name="ECEFPositionMeasurementSystem">
+            <element xmi:type="logical:MeasurementSystem" xmi:id="_HIqhBAExEeSj3_IywtjKpA" name="Position_ECEF_MeasSys" description="Describes the Earth-centered, earth-fixed measurement system." measurementSystemAxis="_HIqhCAExEeSj3_IywtjKpA _HIqhCgExEeSj3_IywtjKpA _HIqhDAExEeSj3_IywtjKpA" coordinateSystem="EAID_E16B78B2_B2BA_43e5_837E_018DC1FD621C" externalStandardReference="" orientation="">
+              <referencePoint xmi:type="logical:ReferencePoint" xmi:id="_o7OfsAE1EeSj3_IywtjKpA" name="EarthOrigin" description="The coordinate values of the Origin for Earth Centered, Earth Fixed Inertial Reference Frames" landmark="_qfQeQAE1EeSj3_IywtjKpA">
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="_5ORQYAE1EeSj3_IywtjKpA" axis="_HIqhCAExEeSj3_IywtjKpA" value="0" valueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="_9Hm5cAE1EeSj3_IywtjKpA" axis="_HIqhCgExEeSj3_IywtjKpA" value="0" valueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="_9wJgIAE1EeSj3_IywtjKpA" axis="_HIqhDAExEeSj3_IywtjKpA" value="0" valueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+              </referencePoint>
+              <referencePoint xmi:type="logical:ReferencePoint" xmi:id="_Ukc-YAE2EeSj3_IywtjKpA" name="ECEF_XAxis" description="The coordinate values of the point of the Intersection of the prime meridian, the equator, and the geoid of the earth." landmark="_jDNG8AE2EeSj3_IywtjKpA">
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="_xCHR0AE2EeSj3_IywtjKpA" axis="_HIqhCAExEeSj3_IywtjKpA" value="6,378,137" valueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="_xlvjUAE2EeSj3_IywtjKpA" axis="_HIqhCgExEeSj3_IywtjKpA" value="0" valueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="_yHm6QAE2EeSj3_IywtjKpA" axis="_HIqhDAExEeSj3_IywtjKpA" value="0" valueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+              </referencePoint>
+              <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_C33EEB20_8E9F_419c_B655_E809A1E7D361" name="ECEF_ZAxis" description="The coordinate values of the point of the Intersection of the prime meridian, and the rotational axis of the earth." landmark="EAID_9EB09F9B_3761_4d81_B802_BEB61ABAFD64">
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_90205A69_04F4_4ad2_AE40_E7361A36A3A1" axis="_HIqhCAExEeSj3_IywtjKpA" value="0" valueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_CF4716C1_9404_4121_8490_50CF99FA44A3" axis="_HIqhCgExEeSj3_IywtjKpA" value="0" valueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_9D9E5630_8317_4158_925F_F972A8882A2C" axis="_HIqhDAExEeSj3_IywtjKpA" value="6,356,752" valueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+              </referencePoint>
+            </element>
+            <element xmi:type="logical:MeasurementSystemAxis" xmi:id="_HIqhCAExEeSj3_IywtjKpA" name="Position_ECEF_X_MeasSysAxis" description="Specifies a link to the ECEF X measurement system axis." axis="EAID_3EFC05DA_4D3A_4e3d_8AEC_C9FEC8D85087" defaultValueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+            <element xmi:type="logical:MeasurementSystemAxis" xmi:id="_HIqhCgExEeSj3_IywtjKpA" name="Position_ECEF_Y_MeasSysAxis" description="Specifies a link to the ECEF Y measurement system axis." axis="EAID_185CD9A8_B677_41ab_907D_C7F232756DCE" defaultValueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+            <element xmi:type="logical:MeasurementSystemAxis" xmi:id="_HIqhDAExEeSj3_IywtjKpA" name="Position_ECEF_Z_MeasSysAxis" description="Specifies a link to the ECEF Z measurement system axis." axis="EAID_C74601C9_0E7A_483b_AD4C_28D64BE141E3" defaultValueTypeUnit="_vZiY3wg5EeSFspy8Kj3F4Q" />
+          </ldm>
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_6D87E41A_B923_492d_B486_CEFDD329FC1F" name="ForceMeasurementSystem">
+          <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_F2AB5E2B_3EB4_4603_B191_9DB594494BD8" name="TorqueMeasurementSystem">
+            <element xmi:type="logical:MeasurementSystem" xmi:id="EAID_A7098479_C56F_4dae_B04A_092FA4562F75" name="Torque_MeasSys" description="Measurement system used to measure values of torque" measurementSystemAxis="EAID_B2CA99C4_C812_4ecf_AE6E_BA15A40467E3" coordinateSystem="EAID_D73E1979_E607_48ce_A01F_2EAD5226614D" externalStandardReference="" orientation="Values increase as torque increases">
+              <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_DCB29640_5B46_4820_93A6_2001AF13D37B" name="ZeroTorqueReferencePoint" description="Reference point indicating a value measurement of zero torque" landmark="EAID_0A16B1C3_3293_4b6d_AE0B_CD5DB0606EC2">
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_15D18789_956D_468e_BA59_191A890A8425" axis="EAID_B2CA99C4_C812_4ecf_AE6E_BA15A40467E3" value="0.0" valueTypeUnit="EAID_2E982ED3_8795_413c_9E7D_AF1362B8E313" />
+              </referencePoint>
+              <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_43B3D3A9_8135_4f01_928D_AB6B81E910E2" name="OneNewtonMeterReferencePart" description="Reference point indicating a value of 1 newton meter of torque" landmark="EAID_12C94E15_7436_4c2e_891F_279398A2CD96">
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_557E626E_36BA_4f7d_AA78_86B92FE57834" axis="EAID_B2CA99C4_C812_4ecf_AE6E_BA15A40467E3" value="1.0" valueTypeUnit="EAID_2E982ED3_8795_413c_9E7D_AF1362B8E313" />
+              </referencePoint>
+            </element>
+            <element xmi:type="logical:MeasurementSystemAxis" xmi:id="EAID_B2CA99C4_C812_4ecf_AE6E_BA15A40467E3" name="Torque_MeasSysAxis" description="Measurement system axis used to measure values of torque." axis="EAID_3EFC05DA_4D3A_4e3d_8AEC_C9FEC8D85087" defaultValueTypeUnit="EAID_2E982ED3_8795_413c_9E7D_AF1362B8E313" />
+          </ldm>
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_8B522310_F0EE_4b36_A5D8_82664EFF0251" name="InformationElementMeasurementSystem">
+          <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_D3DABF9D_36F9_4b7b_97CA_49D419B4AAB8" name="TextMeasurementSystem">
+            <element xmi:type="logical:MeasurementSystem" xmi:id="EAID_3328F5AF_7CAE_4149_A03E_EB78F6653396" name="Text_UTF8_MeasSys" description="A TextMeasurementSystem supports definition of a single text element.  UTF-8 was chosen as the default string encoding." measurementSystemAxis="EAID_53E5C75D_0FAB_4090_9AB4_763E7AEF327C" coordinateSystem="EAID_9073ABED_00F3_4b1f_8045_9AE46DBC3456" externalStandardReference="UTF-8" orientation="N/A" />
+            <element xmi:type="logical:MeasurementSystemAxis" xmi:id="EAID_53E5C75D_0FAB_4090_9AB4_763E7AEF327C" name="Text_MeasSysAxis" description="Representation of a single text based axis." axis="EAID_DBE6EC88_CB55_4a45_8937_D79C72C5D688" defaultValueTypeUnit="EAID_D0C34A2D_4DF4_435b_BD0D_39375F4DC173" />
+          </ldm>
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_E6CF394B_57A0_4c45_9667_D2DA98E78F23" name="MassMeasurementSystem" description="Collection of elements applicable to Mass measurements.">
+          <element xmi:type="logical:MeasurementSystem" xmi:id="EAID_E10C27FD_D46D_48f8_AD45_1B1B7BAFBBBE" name="Mass_MeasSys" description="Inertial mass is a measure of an object's resistance to changing its state of motion when a force is applied." measurementSystemAxis="EAID_1B100E6A_9C51_4e2a_A9A7_0DD7B2772F94" coordinateSystem="EAID_6DABCD14_6669_485d_A1E7_B192E1AF0275" externalStandardReference="" orientation="Values increase as mass increases.">
+            <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_2B113B56_BEDB_4c25_8685_7E4F610ACD2B" name="OneKilogramReferencePoint" description="The minimum amount of weight necessary to keep the measured object from free fall." landmark="EAID_F5EE0165_F768_43ea_8E46_19F80DA779FF">
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_C9B17E5E_5705_4311_A3FC_66FF76EB0BFE" axis="EAID_1B100E6A_9C51_4e2a_A9A7_0DD7B2772F94" value="0" valueTypeUnit="EAID_B4409B5D_DA7B_4d42_9A81_C62B97A89B11" />
+            </referencePoint>
+            <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_FDCBB799_98CE_4a7f_873A_633370C1D5B6" name="ZeroMassReferencePoint" description="This is the value of the force acting on the object to change its state of motion." landmark="EAID_894D6C59_4EAA_470a_B61A_D5561C678545">
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_BB6C5E54_554A_4c0e_AA0D_856061A0AC49" axis="EAID_1B100E6A_9C51_4e2a_A9A7_0DD7B2772F94" value="0" valueTypeUnit="EAID_B4409B5D_DA7B_4d42_9A81_C62B97A89B11" />
+            </referencePoint>
+          </element>
+          <element xmi:type="logical:MeasurementSystemAxis" xmi:id="EAID_1B100E6A_9C51_4e2a_A9A7_0DD7B2772F94" name="Mass_MeasSysAxis" description="The measurement system axis describing an objects resistance to changing its state of motion." axis="EAID_28244BCE_7916_4b0e_AD94_BACAF6B3567F" defaultValueTypeUnit="EAID_B4409B5D_DA7B_4d42_9A81_C62B97A89B11" />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_4FA00CD8_39E0_4327_B5F1_E431920B491E" name="RateMeasurementSystem">
+          <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_25B92824_DA70_48aa_8813_9E761AF322C8" name="AngularVelocityMeasures">
+            <element xmi:type="logical:MeasurementSystem" xmi:id="EAID_2CC7D8B4_09A7_4c7f_8066_A2D51355D1FE" name="Angular_Velocity_MeasSys" description="Measurement system for expressing values of angular velocity." measurementSystemAxis="EAID_89BC6B2D_8DE0_4dde_AC7C_66F795A553C2" coordinateSystem="EAID_D73E1979_E607_48ce_A01F_2EAD5226614D" externalStandardReference="" orientation="Angular rate increases as value increase.">
+              <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_E8A8690E_BD6E_4b1d_9BA5_9B9A75952D48" name="ZeroAngularVelocityReferencePoint" description="Reference point for zero radians per second (no rotation)" landmark="EAID_3D64786C_A7B2_496d_818E_3D426333E4B7">
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_B3DD7932_FC3F_4445_9D0E_5743C99FECCA" axis="EAID_89BC6B2D_8DE0_4dde_AC7C_66F795A553C2" value="0.0" valueTypeUnit="EAID_222F7273_01B5_4e83_B616_DFEC1E04ABED" />
+              </referencePoint>
+              <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_162DFA87_A40D_419f_8119_29AF0BDC65AF" name="PiRadiansPerSecondAngularVelocityReferencePoint" description="Reference point for pi radians per second." landmark="EAID_C33668AC_6B16_4868_B8DF_EFCD6DF0F440">
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_5D2C477B_3CC0_4e30_B5E5_F4C821ACC9C0" axis="EAID_89BC6B2D_8DE0_4dde_AC7C_66F795A553C2" value="3.1415927" valueTypeUnit="EAID_222F7273_01B5_4e83_B616_DFEC1E04ABED" />
+              </referencePoint>
+            </element>
+            <element xmi:type="logical:MeasurementSystemAxis" xmi:id="EAID_89BC6B2D_8DE0_4dde_AC7C_66F795A553C2" name="Angular_Velocity_MeasSysAxis" description="Measurement system axis used to express values of angular rate." axis="EAID_3EFC05DA_4D3A_4e3d_8AEC_C9FEC8D85087" defaultValueTypeUnit="EAID_222F7273_01B5_4e83_B616_DFEC1E04ABED" />
+          </ldm>
+          <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_A6A59C8E_19E5_4248_8C6C_A203F150BC84" name="SpeedMeasurementSystem">
+            <element xmi:type="logical:MeasurementSystem" xmi:id="EAID_CA7165EF_5605_49ab_8B6F_24B78C4842AF" name="Speed_MeasSys" description="Measurement system for measuring speed." measurementSystemAxis="EAID_34208C77_1C32_4838_89B7_FC6777140322" coordinateSystem="EAID_D73E1979_E607_48ce_A01F_2EAD5226614D" externalStandardReference="" orientation="Value increases as speed increases">
+              <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_5A0740C1_C539_41b0_8E59_BC3163D70547" name="ZeroSpeedReferencePoint" description="zero speed reference point" landmark="EAID_7D5FCB19_24EB_4641_BA39_BD21319038CD">
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_F1CC04E6_3801_4835_9AB8_48F6007DC0D8" axis="EAID_34208C77_1C32_4838_89B7_FC6777140322" value="0.0" valueTypeUnit="EAID_21572174_353B_4fb9_92AB_66D35B6D1D45" />
+              </referencePoint>
+              <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_9589609F_BFE9_48fa_BAC5_5E2BE1D3D4F6" name="OneMeterPerSecondReferencePoint" description="unit speed reference point" landmark="EAID_E463202C_BB78_4ea0_ACCE_34527B0C18C5">
+                <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_A42AC528_2AC6_4a19_8DDA_CB965EB271B9" axis="EAID_34208C77_1C32_4838_89B7_FC6777140322" value="1.0" valueTypeUnit="EAID_21572174_353B_4fb9_92AB_66D35B6D1D45" />
+              </referencePoint>
+            </element>
+            <element xmi:type="logical:MeasurementSystemAxis" xmi:id="EAID_34208C77_1C32_4838_89B7_FC6777140322" name="Speed_MeasSysAxis" description="Measurement system axis for speed measurements" axis="EAID_3EFC05DA_4D3A_4e3d_8AEC_C9FEC8D85087" defaultValueTypeUnit="EAID_21572174_353B_4fb9_92AB_66D35B6D1D45" />
+          </ldm>
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_93166DCD_0CF7_452e_B424_EF549ECE6E99" name="TemperatureMeasurementSystem">
+          <element xmi:type="logical:MeasurementSystem" xmi:id="EAID_170CE113_B44C_4e3d_900C_145AD5038DA1" name="Temperature_MeasSys" description="Measurement system to represent temperature values in Kelvin degrees" measurementSystemAxis="EAID_E023E619_ED37_429a_B3FC_653CDC4D5C26" coordinateSystem="EAID_D73E1979_E607_48ce_A01F_2EAD5226614D" externalStandardReference="" orientation="Values increase as temperature increases">
+            <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_0CA2F5C3_2423_43be_9498_6D20DB65235E" name="WaterFreezingPoint" description="Represents waters freezing point." landmark="EAID_F1FC1D80_0D3E_402b_B1BE_6271F0BC9DED">
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_4970F1ED_D7DB_4aaf_90A1_32AE8116864C" axis="EAID_E023E619_ED37_429a_B3FC_653CDC4D5C26" value="273.15" valueTypeUnit="EAID_8AEE5DA4_5925_412c_9D23_D625B93B0665" />
+            </referencePoint>
+            <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_37E7441D_FC5F_4ba4_8742_4F66FB54367E" name="WaterBoilingPoint" description="Represents waters boiling point" landmark="EAID_CED1C8C6_F278_4501_A043_E59507D5CF90">
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_4DD11403_BD01_4ca6_8D23_D74104E5FB42" axis="EAID_E023E619_ED37_429a_B3FC_653CDC4D5C26" value="373.15" valueTypeUnit="EAID_8AEE5DA4_5925_412c_9D23_D625B93B0665" />
+            </referencePoint>
+            <referencePoint xmi:type="logical:ReferencePoint" xmi:id="EAID_4154DA2F_D4A4_484a_933F_4A0FC6D8565E" name="AbsoluteZeroPoint" description="Represents zero point of temperature" landmark="EAID_99B14262_EA23_4511_A3F0_3546D028849D">
+              <referencePointPart xmi:type="logical:ReferencePointPart" xmi:id="EAID_255054E2_0E11_469b_9A82_CDC964ACB70D" axis="EAID_E023E619_ED37_429a_B3FC_653CDC4D5C26" value="0" valueTypeUnit="EAID_8AEE5DA4_5925_412c_9D23_D625B93B0665" />
+            </referencePoint>
+          </element>
+          <element xmi:type="logical:MeasurementSystemAxis" xmi:id="EAID_E023E619_ED37_429a_B3FC_653CDC4D5C26" name="Temperature_MeasSysAxis" description="Axis for Real number values in degrees Kelvin" axis="EAID_3EFC05DA_4D3A_4e3d_8AEC_C9FEC8D85087" defaultValueTypeUnit="EAID_8AEE5DA4_5925_412c_9D23_D625B93B0665" />
+        </ldm>
+      </ldm>
+      <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_0AC531F9_F91B_460e_A7C3_27859F3E8A79" name="Measurements" description="FACE data model logical measurements.">
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_C038CD82_5CA1_459a_B2EC_0285C602DD57" name="AttitudeMeasures">
+          <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_2599B789_CB20_440f_B297_B743757DDEA6" name="BodyFrameAttitudeMeasure">
+            <element xmi:type="logical:Measurement" xmi:id="EAID_71E81CF0_EAF6_44d4_BD02_86707A5FC113" name="Body_Frame_Attitude_Meas" description="The measure to describe the attitude of an aircraft in flight with the relative orientation is body-fixed, with origins moving along with the aircraft, typically at the center of gravity" measurementAxis="EAID_D2CAC852_73A3_4aec_9790_9640043C825C EAID_C3BAB08D_406E_4267_B08C_E97972CB018C EAID_821137A0_2FF0_4ad2_8E68_8EC50128AD03" measurementSystem="EAID_449F4D2F_6805_4049_BD5B_FA27FD570EEF" realizes="EAID_AB3FAE18_6F92_4a74_812F_77AF2DCD6F6F" />
+            <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_F8D4CE33_D33E_4592_A072_3F5AED57D0CF" name="BodyFrameMeasurementAxis">
+              <element xmi:type="logical:MeasurementAxis" xmi:id="EAID_D2CAC852_73A3_4aec_9790_9640043C825C" name="Body_Frame_Pitch_MeasAxis" description="Pitch Axis (Lateral Axis) passes through the plane from wingtip to wingtip. Pitch changes the vertical direction the aircraft's nose is pointing." measurementSystemAxis="EAID_A4B9B253_9061_4f28_A8F7_89BFA86EE91A" realizes="EAID_5977632F_0313_4d51_82A4_E716D94C7D7D" />
+              <element xmi:type="logical:MeasurementAxis" xmi:id="EAID_C3BAB08D_406E_4267_B08C_E97972CB018C" name="Body_Frame_Roll_MeasAxis" description="Roll Axis (Longitudinal Axis) passes through the plane from nose to tail. Roll changes the orientation of the aircraft's wings with respect to the downward force of gravity." measurementSystemAxis="EAID_309DE716_2AA8_4eb3_A6EA_C0C37AA8CA84" realizes="EAID_5977632F_0313_4d51_82A4_E716D94C7D7D" />
+              <element xmi:type="logical:MeasurementAxis" xmi:id="EAID_821137A0_2FF0_4ad2_8E68_8EC50128AD03" name="Body_Frame_Yaw_MeasAxis" description="Yaw Axis (Normal Axis) is the vertical axis through an aircraft, rocket or similar body about which the body yaws." measurementSystemAxis="EAID_1B9ED73D_796D_487c_85CC_15170C5E25E5" realizes="EAID_5977632F_0313_4d51_82A4_E716D94C7D7D" />
+            </ldm>
+          </ldm>
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_F2EDB867_9489_4262_BE19_4EDAC30BD4DB" name="ForceMeasures">
+          <element xmi:type="logical:Measurement" xmi:id="EAID_0306815A_D122_4fa8_9C28_68ECDF99374F" name="Torque_Meas" description="Measurement used to describe observable properties of torque" measurementAxis="EAID_64EE472A_5E96_4dc7_B324_7B553E69BD99" measurementSystem="EAID_A7098479_C56F_4dae_B04A_092FA4562F75" realizes="EAID_69A1D868_1DE4_4fce_9C0B_7A47AB1FC46B" />
+          <element xmi:type="logical:MeasurementAxis" xmi:id="EAID_64EE472A_5E96_4dc7_B324_7B553E69BD99" name="Torque_MeasAxis" measurementSystemAxis="EAID_B2CA99C4_C812_4ecf_AE6E_BA15A40467E3" realizes="EAID_69A1D868_1DE4_4fce_9C0B_7A47AB1FC46B" />
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_45B09A4F_264A_412d_A307_58F430F2950C" name="InformationElementMeasures">
+          <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_FA430EBC_197D_4d57_A6C5_A42F743978B6" name="TextMeasurement">
+            <element xmi:type="logical:Measurement" xmi:id="EAID_29A7DF39_BC02_4cf3_8899_D586B7220C67" name="Name_Meas" description="Measurement for representing a name." measurementAxis="EAID_C1593D3F_5E10_4f8e_8DB3_E6D374FA42E3" measurementSystem="EAID_3328F5AF_7CAE_4149_A03E_EB78F6653396" realizes="EAID_B14C698C_13F8_434c_9D67_54CF514CA74E" />
+            <element xmi:type="logical:MeasurementAxis" xmi:id="EAID_C1593D3F_5E10_4f8e_8DB3_E6D374FA42E3" name="Name_MeasAxis" measurementSystemAxis="EAID_53E5C75D_0FAB_4090_9AB4_763E7AEF327C" realizes="EAID_B14C698C_13F8_434c_9D67_54CF514CA74E" />
+          </ldm>
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_52DEC862_E1FD_49a3_B8B4_086A76599A52" name="MassMeasures">
+          <element xmi:type="logical:Measurement" xmi:id="EAID_AB8973A2_514B_4406_85DE_695868C93C82" name="Mass_Meas" description="The mass measurement of an object determines its acceleration in the presence of an applied force." measurementAxis="EAID_536925C8_E755_404d_B1DB_F180A081DA83" measurementSystem="EAID_E10C27FD_D46D_48f8_AD45_1B1B7BAFBBBE" realizes="EAID_5D0D98B4_F3C5_4131_ACA9_A6CBCDEE8F6B" />
+          <element xmi:type="logical:MeasurementAxis" xmi:id="EAID_536925C8_E755_404d_B1DB_F180A081DA83" name="Mass_MeasAxis" measurementSystemAxis="EAID_1B100E6A_9C51_4e2a_A9A7_0DD7B2772F94" realizes="EAID_5D0D98B4_F3C5_4131_ACA9_A6CBCDEE8F6B">
+            <constraint xmi:type="logical:MeasurementConstraint" xmi:id="EAID_CEAA196F_C931_4dc9_8C92_CA8AD1D17A1C" constraintText="Always &gt;= 0" />
+          </element>
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_A02E9E72_52C6_4ebb_A39E_D9FBF4C98149" name="PositionMeasures">
+          <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_A8094015_98E2_4ffe_AA60_5ED65E11EAED" name="ECEFPosition">
+            <element xmi:type="logical:Measurement" xmi:id="_HIqhDQExEeSj3_IywtjKpA" name="Position_ECEF_Meas" description="Describes a position in the ECEF measurement system." measurementAxis="_HIqhDwExEeSj3_IywtjKpA _HIqhEQExEeSj3_IywtjKpA _HIqhEwExEeSj3_IywtjKpA" measurementSystem="_HIqhBAExEeSj3_IywtjKpA" realizes="EAID_7CA3D9F9_0614_4f82_A971_D2367427403F" />
+            <element xmi:type="logical:MeasurementAxis" xmi:id="_HIqhDwExEeSj3_IywtjKpA" name="Position_ECEF_X_MeasAxis" description="ECEF X axis." measurementSystemAxis="_HIqhCAExEeSj3_IywtjKpA" realizes="EAID_80D92BE8_8DF0_4f7c_82A6_CBF5DF17443A" />
+            <element xmi:type="logical:MeasurementAxis" xmi:id="_HIqhEQExEeSj3_IywtjKpA" name="Position_ECEF_Y_MeasAxis" description="ECEF Y axis." measurementSystemAxis="_HIqhCgExEeSj3_IywtjKpA" realizes="EAID_80D92BE8_8DF0_4f7c_82A6_CBF5DF17443A" />
+            <element xmi:type="logical:MeasurementAxis" xmi:id="_HIqhEwExEeSj3_IywtjKpA" name="Position_ECEF_Z_MeasAxis" description="ECEF Z axis." measurementSystemAxis="_HIqhDAExEeSj3_IywtjKpA" realizes="EAID_80D92BE8_8DF0_4f7c_82A6_CBF5DF17443A" />
+          </ldm>
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_3FE463AE_0E83_4e93_8E97_443FFEF54796" name="RateMeasures">
+          <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_A720B675_477C_4ab5_96CD_B90229728579" name="AngularVelocity">
+            <element xmi:type="logical:Measurement" xmi:id="EAID_00FEAF10_F102_46d1_9F47_15EAB262F4A1" name="Angular_Velocity_Meas" description="Measurement for expressing values of angular rate in radians per second." measurementAxis="EAID_9820B35F_7801_45a3_AF38_A8DCC094C8ED" measurementSystem="EAID_2CC7D8B4_09A7_4c7f_8066_A2D51355D1FE" realizes="EAID_21309243_2D0E_4536_8135_69F86BE3D515" />
+            <element xmi:type="logical:MeasurementAxis" xmi:id="EAID_9820B35F_7801_45a3_AF38_A8DCC094C8ED" name="Angular_Velocity_MeasAxis" description="Measurement axis for expressing values of angular rate." measurementSystemAxis="EAID_89BC6B2D_8DE0_4dde_AC7C_66F795A553C2" realizes="EAID_21309243_2D0E_4536_8135_69F86BE3D515" />
+          </ldm>
+          <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_DB69948B_BECE_44af_8C09_F694904A3E02" name="Speed">
+            <element xmi:type="logical:Measurement" xmi:id="EAID_8C5A362E_D672_4335_B72E_C2CC6252F884" name="Speed_Meas" description="Measurement for speed." measurementAxis="EAID_FA94A385_E790_4ab7_965F_D81D542D69F9" measurementSystem="EAID_CA7165EF_5605_49ab_8B6F_24B78C4842AF" realizes="EAID_06B460A8_5CEC_4e63_9607_4413DB527E37" />
+            <element xmi:type="logical:Measurement" xmi:id="EAID_19404409_94A6_498e_B419_BD492CAE745F" name="Speed_Mach_Meas" description="Speed as described as a ratio between the magnitude of the current velocity and the local speed of sound." measurementAxis="EAID_8F252607_6D59_461a_9DB1_B5ABAB0C9513" measurementSystem="EAID_31BC79FD_57E1_45bd_81EB_2FA5875F8A53" realizes="EAID_06B460A8_5CEC_4e63_9607_4413DB527E37" />
+            <element xmi:type="logical:MeasurementAxis" xmi:id="EAID_FA94A385_E790_4ab7_965F_D81D542D69F9" name="Speed_MeasAxis" measurementSystemAxis="EAID_34208C77_1C32_4838_89B7_FC6777140322" realizes="EAID_06B460A8_5CEC_4e63_9607_4413DB527E37" />
+            <element xmi:type="logical:MeasurementAxis" xmi:id="EAID_8F252607_6D59_461a_9DB1_B5ABAB0C9513" name="Speed_Mach_MeasAxis" description="A Speed measurement axis describing the ratio between the magnitude of the current velocity and the local speed of sound." measurementSystemAxis="EAID_81EE33FE_5828_4ee9_ABC0_FB982F861E37" />
+          </ldm>
+        </ldm>
+        <ldm xmi:type="datamodel:LogicalDataModel" xmi:id="EAID_472F515A_471B_46b8_B93A_34C59A3D56FA" name="TemperatureMeasures">
+          <element xmi:type="logical:Measurement" xmi:id="EAID_4D93682B_D923_46db_BEBE_5316D34D5BA9" name="Temperature_Meas" description="Thermodynamic temperature measures in degrees Kelvin." measurementAxis="EAID_383C7B72_1F72_4471_8962_0676820582FD" measurementSystem="EAID_170CE113_B44C_4e3d_900C_145AD5038DA1" realizes="EAID_2912B4B3_E784_4796_A911_6CE50C6872FB" />
+          <element xmi:type="logical:MeasurementAxis" xmi:id="EAID_383C7B72_1F72_4471_8962_0676820582FD" name="Temperature_MeasAxis" valueTypeUnit="EAID_8AEE5DA4_5925_412c_9D23_D625B93B0665" measurementSystemAxis="EAID_E023E619_ED37_429a_B3FC_653CDC4D5C26" realizes="EAID_2912B4B3_E784_4796_A911_6CE50C6872FB">
+            <constraint xmi:type="logical:MeasurementConstraint" xmi:id="EAID_233E9016_F98B_4932_B10B_C9111298BEF9" constraintText="Always &gt;= absolute zero" />
+          </element>
+        </ldm>
+      </ldm>
+    </ldm>
+  </dm>
+</face:ArchitectureModel>

@@ -1,0 +1,41 @@
+[project]
+name = "facemodeler"
+version = "0.2.1"
+description = "FACE Data Modeler – Open UDDL 1.1 CDM/LDM/PDM modeling tool with .face export (offline, FastAPI + local Ollama)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "defusedxml>=0.7.1",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+facemodeler = "facemodeler.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+facemodeler = [
+    "static/*.html", "static/css/*.css", "static/js/*.js",
+    "data/sdm/*.xml", "data/sdm/*.face",
+    "metamodel/*.xmi",
+    "ai/prompts/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"

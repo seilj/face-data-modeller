@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FACE Data Modeler</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='5' height='18' rx='1.5' fill='%23a3266f'/%3E%3Crect x='10' y='7' width='5' height='14' rx='1.5' fill='%230b7a9e'/%3E%3Crect x='17' y='11' width='5' height='10' rx='1.5' fill='%232e7d4a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div id="app">
+    <div id="boot" style="font:15px/1.6 'Segoe UI','Malgun Gothic',sans-serif;color:#14212e;max-width:640px;margin:72px auto;padding:0 24px">
+      <p id="boot-msg" style="color:#5b6b7a">화면을 불러오는 중…</p>
+    </div>
+  </div>
+  <noscript>
+    <p style="font:15px/1.6 'Segoe UI','Malgun Gothic',sans-serif;margin:72px auto;max-width:640px">
+      JavaScript가 꺼져 있습니다. 브라우저 설정에서 127.0.0.1의 JavaScript를 허용해 주세요.</p>
+  </noscript>
+  <script>
+    // Boot check (plain ES5 so it also runs in browsers too old for the app itself).
+    // If the app's modules have not started within a few seconds, explain why instead of a blank page.
+    (function () {
+      var errs = [], shown = false;
+      window.addEventListener('error', function (e) {
+        if (e && e.message) errs.push(e.message + (e.filename ? ' (' + e.filename.replace(location.origin, '') + ':' + e.lineno + ')' : ''));
+      });
+      function show(reason) {
+        if (window.__fmBooted || shown) return;
+        var box = document.getElementById('boot');
+        if (!box) return;
+        shown = true;
+        box.innerHTML = '';
+        function el(tag, text, style) { var n = document.createElement(tag); if (text) n.textContent = text; if (style) n.style.cssText = style; box.appendChild(n); return n; }
+        el('h1', '화면을 불러오지 못했습니다', 'font-size:22px;margin:0 0 12px');
+        el('p', '서버는 실행 중이지만 브라우저가 화면 스크립트를 실행하지 못했습니다. 아래 순서대로 확인해 주세요.');
+        var ol = el('ol', null, 'padding-left:20px');
+        var tips = [
+          'Ctrl+F5로 강력 새로고침합니다.',
+          'Chrome 또는 Edge 111 이상에서 엽니다. (주소창에 edge://version 또는 chrome://version을 입력해 버전 확인)',
+          '서버 창(run.bat)을 닫고 다시 실행합니다.',
+          '계속되면 F12 → Console 탭의 빨간 메시지를 개발 담당자에게 전달해 주세요.'];
+        for (var i = 0; i < tips.length; i++) { var li = document.createElement('li'); li.textContent = tips[i]; ol.appendChild(li); }
+        var detail = (reason ? [reason] : []).concat(errs);
+        if (detail.length) el('pre', detail.join('\n'), 'white-space:pre-wrap;background:#eef2f5;border-radius:6px;padding:12px;font:12px/1.5 Consolas,monospace;color:#8a1c1c');
+      }
+      window.__fmBootFail = function (what) { show(what); };
+      setTimeout(function () { show(errs.length ? '' : '시작 시간이 초과되었습니다 (8초).'); }, 8000);
+    })();
+  </script>
+  <script type="module" src="/static/js/main.js"
+          onerror="window.__fmBootFail('화면 스크립트(main.js 또는 하위 모듈)를 받지 못했습니다. 서버가 JavaScript를 올바른 형식으로 보내지 않았거나 연결이 끊겼습니다.')"></script>
+</body>
+</html>
